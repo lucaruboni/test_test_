@@ -3,6 +3,7 @@ import { GLTFLoader } from '../vendor/GLTFLoader.js';
 import { RGBELoader } from '../vendor/RGBELoader.js';
 import { RectAreaLightUniformsLib } from '../vendor/RectAreaLightUniformsLib.js';
 import { Post } from './post.js';
+import { esterno } from './esterno.js';
 const LM = 'assets/lm/', TX = 'assets/tex/', SETS = ['lamp', 'mon', 'dawn'];
 const lerp = (a, b, t) => a + (b - a) * t, sat = x => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { x = sat((x-a)/(b-a)); return x*x*(3-2*x); };
 
@@ -14,16 +15,16 @@ export async function crea(canvas, { low, onProgress }) {
   let done = 0, tot = 0; const tick = p => { tot++; return p.then(x => { done++; onProgress(done/tot); return x; }); };
   const TL = new T.TextureLoader(), an = Math.min(8, r.capabilities.getMaxAnisotropy());
   const tex = (u, { srgb = false, rep = null, flip = true } = {}) => tick(TL.loadAsync(u)).then(t => { t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = an; t.flipY = flip; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; return t; });
-  const S = { r, T }, scene = S.scene = new T.Scene(), cam = S.cam = new T.PerspectiveCamera(30, 1, .07, 12);
+  const S = { r, T }, scene = S.scene = new T.Scene(), cam = S.cam = new T.PerspectiveCamera(30, 1, .07, 900);
 
   // ---- caricamento
   const names = ['desk', 'wall', 'props', 'monitor'], lmP = {};
   for (const n of names) for (const l of SETS) lmP[n+l] = tex(`${LM}${n}_${l}.webp`, { flip: false });
-  const gP = tick(new GLTFLoader().loadAsync(LM + 'set.glb')), mP = tick(fetch(LM + 'set.json').then(x => x.json()));
+  const tP = tick(new GLTFLoader().loadAsync(LM + 'titoli.glb')), gP = tick(new GLTFLoader().loadAsync(LM + 'set.glb')), mP = tick(fetch(LM + 'set.json').then(x => x.json()));
   const eP = ['lamp', 'mon', 'dawn', 'box'].map(l => tick(new RGBELoader().setDataType(T.HalfFloatType).loadAsync(`${LM}env_${l}.hdr`)));
   const dP = Promise.all(['desk', 'wall'].flatMap(n => ['c', 'n', 'r'].map(k => tex(`${TX}${n}_${k}.webp`, { srgb: k === 'c', rep: 1, flip: false }))));
   const [glb, meta, envs, dt] = await Promise.all([gP, mP, Promise.all(eP), dP]); const lm = {}; for (const k in lmP) lm[k] = await lmP[k];
-  S.meta = meta;
+  S.meta = meta; S.fuori = await esterno({ scene, tex, glb: await tP });
 
   // ---- ambiente: 4 PMREM miscelati linearmente in un unico target (una sola lettura per pixel nei materiali)
   const pm = new T.PMREMGenerator(r), pmr = envs.map(e => { e.mapping = T.EquirectangularReflectionMapping; const t = pm.fromEquirectangular(e).texture; e.dispose(); return t; });
@@ -55,13 +56,13 @@ export async function crea(canvas, { low, onProgress }) {
   }
   const std = o => new T.MeshStandardMaterial(o), [dc, dn, dr, wc, wn, wr] = dt;
   const M = {
-    desk: bake(std({ map: dc, normalMap: dn, roughnessMap: dr, normalScale: new T.Vector2(.55, .55), roughness: .92, color: new T.Color(.62, .50, .42) }), 'desk'),
-    wall: bake(std({ map: wc, normalMap: wn, roughnessMap: wr, normalScale: new T.Vector2(.8, .8), color: new T.Color(.80, .79, .78) }), 'wall'),
-    alu: { color: new T.Color(.56, .57, .58), roughness: .30, metalness: 1 }, ceramic: { color: new T.Color(.80, .77, .71), roughness: .24 }, coffee: { color: new T.Color(.022, .010, .005), roughness: .07 }, rub: { color: 0x050505, roughness: .8 }, blk: { color: 0x030303, roughness: .3 } };
+    'desk/desk': { color: new T.Color(.70, .69, .67), roughness: .42 }, 'wall/floor': { map: dc, normalMap: dn, roughnessMap: dr, normalScale: new T.Vector2(.4, .4), roughness: .62, color: new T.Color(.30, .23, .19) },
+    'wall/plaster': { map: wc, normalMap: wn, roughnessMap: wr, normalScale: new T.Vector2(.6, .6), color: new T.Color(.80, .78, .75) }, 'wall/ceil': { color: new T.Color(.72, .72, .71), roughness: .95 },
+    alu: { color: new T.Color(.70, .71, .72), roughness: .28, metalness: 1 }, rub: { color: 0x050505, roughness: .8 }, blk: { color: 0x030303, roughness: .3 }, frame: { color: new T.Color(.03, .031, .035), roughness: .42 } };
   const root = glb.scene, caps = {}; root.updateMatrixWorld(true); const mon = S.mon = new T.Group();
   const cache = {}; for (const n of names) {
     const o = root.getObjectByName(n); const ms = []; o.traverse(x => x.isMesh && ms.push(x));
-    for (const x of ms) { const nm = x.material.name; if (n === 'desk' || n === 'wall') x.material = M[n]; else { const k = n + nm, base = M[nm] && !M[nm].isMaterial ? std(M[nm]) : x.material; if (base.map) base.map.anisotropy = an; x.material = cache[k] ||= bake(base, n, nm === 'alu' ? .7 : 1); if (nm.endsWith('_light')) { x.material.emissive = new T.Color(1, .62, .30); x.material.emissiveMap = null; S.bulb = x.material; } } }
+    for (const x of ms) { const nm = x.material.name; { const k = n + nm, mm = M[n+'/'+nm] || M[nm], base = mm ? std(mm) : x.material; if (base.map) base.map.anisotropy = an; x.material = cache[k] ||= bake(base, n, nm === 'alu' ? .7 : 1); if (nm.endsWith('_light')) { x.material.emissive = new T.Color(1, .70, .42); x.material.emissiveMap = null; S.bulb = x.material; } } }
     if (n === 'monitor') { mon.position.copy(o.position); o.position.set(0, 0, 0); mon.add(o); scene.add(mon); } else scene.add(o);
   }
   for (const c of [...root.children]) if (c.name.startsWith('cap_')) caps[c.name.slice(4)] = c.geometry;
@@ -73,29 +74,29 @@ export async function crea(canvas, { low, onProgress }) {
   S.portrait = p => { mon.rotation.z = p ? -Math.PI/2 : 0; sh.rect.value.set(p ? sc.h/2 : sc.w/2, p ? sc.w/2 : sc.h/2, sc.z, -sc.y + .0088); rl.width = p ? sc.h : sc.w; rl.height = p ? sc.w : sc.h; };
 
   // ---- luci per ciò che si muove (tasti, lastre), nelle stesse unità del baking
-  const [lx, ly, lz] = meta.lamp, spot = new T.SpotLight(new T.Color(1, .62, .30), 1.1, 0, 1.25, .7, 2); spot.position.set(lx, lz, -ly); spot.target.position.set(lx+.45*.6, 0, -ly+.30*.6);
-  const dir = new T.DirectionalLight(new T.Color(1, .60, .34), 0); dir.position.set(1.0, .36, .62).multiplyScalar(2); dir.target.position.set(0, .1, .1);
+  const [lx, ly, lz] = meta.lamp, spot = new T.SpotLight(new T.Color(1, .72, .46), 1.1, 0, .9, .9, 2); spot.position.set(lx, lz, -ly); spot.target.position.set(0, 0, .1);
+  const dir = new T.DirectionalLight(new T.Color(1, .66, .42), 0); dir.position.set(1.0, .42, -.95).multiplyScalar(1.4); dir.target.position.set(0, .1, .1);
   for (const [l, a] of [[spot, .0006], [dir, .0008]]) { l.castShadow = true; l.shadow.mapSize.set(low ? 1024 : 2048, low ? 1024 : 2048); l.shadow.bias = -a; l.shadow.normalBias = .0012; l.shadow.radius = 5; scene.add(l, l.target); }
-  Object.assign(spot.shadow.camera, { near: .05, far: 2 }); Object.assign(dir.shadow.camera, { left: -.75, right: .75, top: .55, bottom: -.55, near: .5, far: 4 });
+  Object.assign(spot.shadow.camera, { near: .3, far: 3 }); Object.assign(dir.shadow.camera, { left: -.75, right: .75, top: .55, bottom: -.55, near: .5, far: 4 });
   // tre punti luce da still-life per le lastre: chiave radente, controluce, riempimento (= softbox nell'ambiente)
   const chiave = new T.SpotLight(new T.Color(1, .90, .78), 0, 0, .55, .8, 2), contro = new T.SpotLight(new T.Color(1, .72, .5), 0, 0, .6, .8, 2); chiave.position.set(-.62, .78, .66); contro.position.set(.75, .72, -.02); for (const l of [chiave, contro]) { l.target.position.set(0, .30, .28); scene.add(l, l.target); }
   const rl = new T.RectAreaLight(0xffffff, 1.6, sc.w, sc.h); rl.position.set(0, sc.z, -sc.y + .0088); rl.lookAt(0, sc.z, 5); scene.add(rl);
 
   // ---- tasti: istanze per larghezza, legende in atlante, occlusione nelle fessure
   const K = meta.keys, cell = 96, cols = 10, cv = document.createElement('canvas'); cv.width = cell*cols; cv.height = cell*Math.ceil(K.length/cols); const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  K.forEach((k, i) => { const x = (i % cols + .5)*cell, y = (Math.floor(i/cols) + .5)*cell, w = k.l.split(' '); if (k.l.length === 1) { g.font = '500 34px "Space Grotesk",sans-serif'; g.fillText(k.l, x, y); } else if (w.length === 2 && w[0].length === 1) { g.font = '500 23px "Space Grotesk",sans-serif'; g.fillText(w[1], x, y-12); g.fillText(w[0], x, y+14); } else { g.font = '500 17px "Space Grotesk",sans-serif'; g.fillText(k.l, x, y); } });
+  K.forEach((k, i) => { const x = (i % cols + .5)*cell, y = (Math.floor(i/cols) + .5)*cell, w = k.l.split(' '); if (k.l.length === 1) { g.font = '500 34px Geist,sans-serif'; g.fillText(k.l, x, y); } else if (w.length === 2 && w[0].length === 1) { g.font = '500 23px Geist,sans-serif'; g.fillText(w[1], x, y-12); g.fillText(w[0], x, y+14); } else { g.font = '500 17px Geist,sans-serif'; g.fillText(k.l, x, y); } });
   const at = new T.CanvasTexture(cv); at.anisotropy = an; at.colorSpace = T.NoColorSpace;
   const capM = new T.MeshPhysicalMaterial({ color: 0xffffff, roughness: .52, sheen: .25, sheenRoughness: .5, sheenColor: new T.Color(.5, .5, .55) }); capM.onBeforeCompile = s => {
     s.uniforms.at = { value: at }; s.uniforms.gr = { value: new T.Vector2(cols, Math.ceil(K.length/cols)) };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float kid; varying float vK, vY; varying vec2 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvK = kid; vY = position.y; vU = uv;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vK, vY; varying vec2 vU; uniform sampler2D at; uniform vec2 gr;')
       .replace('#include <color_fragment>', `#include <color_fragment>
-        vec2 q = vU; float leg = 0.; vec2 e = fwidth(q); if(q.x>.04&&q.x<.96&&q.y>.04&&q.y<.96&&vY>.0072){ float id = floor(vK+.5); vec2 c = vec2(mod(id,gr.x), floor(id/gr.x)); vec2 uvv = (c+q)/gr; uvv.y = 1.-uvv.y; leg = textureGrad(at, uvv, dFdx(vU)/gr, dFdy(vU)/gr).r; } diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.78,.76,.70), leg);`)
+        vec2 q = vU; float leg = 0.; vec2 e = fwidth(q); if(q.x>.04&&q.x<.96&&q.y>.04&&q.y<.96&&vY>.0072){ float id = floor(vK+.5); vec2 c = vec2(mod(id,gr.x), floor(id/gr.x)); vec2 uvv = (c+q)/gr; uvv.y = 1.-uvv.y; leg = textureGrad(at, uvv, dFdx(vU)/gr, dFdy(vU)/gr).r; } diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.07,.07,.075), leg);`)
       .replace('#include <opaque_fragment>', 'outgoingLight *= mix(.06, 1., smoothstep(-.001,.0085,vY));\n#include <opaque_fragment>'); };
   const kb = new T.Group(); kb.position.set(0, meta.kb.z, -meta.kb.y); kb.rotation.x = meta.kb.tilt; scene.add(kb); S.keys = {}; const groups = {};
   K.forEach((k, i) => (groups[Math.round(k.w*100)] ||= []).push([k, i])); S.im = [];
   for (const w in groups) { const L = groups[w], geo = caps[w].clone(), im = new T.InstancedMesh(geo, capM, L.length); geo.setAttribute('kid', new T.InstancedBufferAttribute(new Float32Array(L.map(x => x[1])), 1)); im.castShadow = im.receiveShadow = true; im.frustumCulled = false;
-    L.forEach(([k], j) => { im.setColorAt(j, k.c === 'Enter' || k.c === 'Escape' ? new T.Color(.64, .105, .014) : (k.c.length > 1 ? new T.Color(.030, .031, .035) : new T.Color(.062, .063, .069))); S.keys[k.c] = { im, j, x: k.x, z: -k.y, d: 0, cur: -1 }; }); kb.add(im); S.im.push(im); }
+    L.forEach(([k], j) => { im.setColorAt(j, k.c === 'Enter' || k.c === 'Escape' ? new T.Color(.64, .105, .014) : (k.c.length > 1 ? new T.Color(.46, .47, .48) : new T.Color(.72, .72, .73))); S.keys[k.c] = { im, j, x: k.x, z: -k.y, d: 0, cur: -1 }; }); kb.add(im); S.im.push(im); }
   const mx = new T.Matrix4(); S.press = (code, d) => { const k = S.keys[code]; if (!k || k.cur === d) return false; k.cur = d; mx.makeTranslation(k.x, -.0034*d, k.z); k.im.setMatrixAt(k.j, mx); k.im.instanceMatrix.needsUpdate = true; return true; };
   for (const c in S.keys) S.press(c, 0);
 
@@ -131,9 +132,9 @@ export async function crea(canvas, { low, onProgress }) {
   S.post = new Post(r, low); let last = '';
   S.luce = L => {
     const key = [L.lamp, L.mon.r, L.mon.g, L.mon.b, L.dawn, L.box, L.st].map(x => x.toFixed(3)).join(); if (key === last) return; last = key; const c = L.mon;
-    sh.wl.value.setScalar(L.lamp); sh.wm.value.set(c.r, c.g, c.b); sh.wd.value.setScalar(L.dawn); sh.scr.value.copy(c).multiplyScalar(1.6);
-    wv[0].setScalar(L.lamp); wv[1].set(c.r, c.g, c.b); wv[2].setScalar(L.dawn); wv[3].set(1, 1, 1).lerp(new T.Vector3(c.r, c.g, c.b).multiplyScalar(1.2), .30).multiplyScalar(L.box);
-    spot.intensity = 1.1*L.lamp; chiave.intensity = 2.3*L.st; contro.intensity = 2.6*L.st; dir.intensity = 5*L.dawn; rl.color.copy(c); S.bulb.emissiveIntensity = 26*L.lamp; S.post.u.scr.value.copy(c).multiplyScalar(.55);
+    sh.wl.value.setScalar(L.lamp); sh.wm.value.set(c.r, c.g, c.b).multiplyScalar(2.6); sh.wd.value.setScalar(L.dawn); sh.scr.value.copy(c).multiplyScalar(1.6);
+    wv[0].setScalar(L.lamp); wv[1].set(c.r, c.g, c.b).multiplyScalar(1.7); wv[2].setScalar(L.dawn); wv[3].set(1, 1, 1).lerp(new T.Vector3(c.r, c.g, c.b).multiplyScalar(1.2), .30).multiplyScalar(L.box);
+    spot.intensity = 2.2*L.lamp; S.fuori.cu.alba.value = L.dawn; chiave.intensity = 5.2*L.st; contro.intensity = 5.6*L.st; dir.intensity = 5*L.dawn; rl.color.copy(c).multiplyScalar(1.5); S.bulb.emissiveIntensity = 9*L.lamp; S.post.u.scr.value.copy(c).multiplyScalar(.55);
     hole.material.uniforms.k.value.setRGB(.05*L.lamp+1.2*L.dawn, .035*L.lamp+.9*L.dawn, .025*L.lamp+.8*L.dawn);
     r.autoClear = false; r.setRenderTarget(envRT); r.render(mixS, mixC); r.setRenderTarget(null);
   };

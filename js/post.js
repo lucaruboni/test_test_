@@ -11,7 +11,7 @@ export class Post {
     const rt = (o = {}) => new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false, ...o });
     this.main = rt({ depthBuffer: true, samples: 4, depthTexture: new T.DepthTexture(4, 4, T.UnsignedIntType) });
     this.half = rt({ minFilter: T.NearestFilter, magFilter: T.NearestFilter }); this.dof = rt(); this.mips = Array.from({ length: low ? 4 : 5 }, () => rt());
-    this.u = { focus: U(1), ap: U(0), near: U(.03), far: U(12), px: U(new T.Vector2()), scr: U(new T.Color()), exp: U(1), bloom: U(.07), t: U(0), max: U(14) };
+    this.u = { focus: U(1), ap: U(0), near: U(.03), far: U(12), px: U(new T.Vector2()), scr: U(new T.Color()), exp: U(1), bloom: U(.07), t: U(0), max: U(14), notte: U(1) };
     const u = this.u, C = `uniform float focus, ap, near, far; float coc(float d){ float z = near*far/(far-d*(far-near)); return clamp(ap*(z-focus)/max(z,.02), -1., 1.); }`;
     this.pHalf = pass(`uniform sampler2D c, d; uniform vec2 px; ${C}
       // sul bordo il MSAA mescola il riflesso del soggetto a un pixel con la profondità dello sfondo: il colore si prende dal vicino più lontano
@@ -30,7 +30,7 @@ export class Post {
       void main(){ vec3 s = g(vec2(0.))*4.; s += g(vec2(1.,1.))+g(vec2(-1.,1.))+g(vec2(1.,-1.))+g(vec2(-1.,-1.)); s += .5*(g(vec2(2.,0.))+g(vec2(-2.,0.))+g(vec2(0.,2.))+g(vec2(0.,-2.))); gl_FragColor = vec4(s/10., 1.); }`, { c: U(null), m: U(this.main.texture), scr: u.scr, px: U(new T.Vector2()), first: U(0) });
     this.pUp = pass(`uniform sampler2D c; uniform vec2 px; void main(){ vec3 s = texture2D(c,v).rgb*4.; for(int i=0;i<4;i++){ vec2 o = vec2(i&1, i>>1)*2.-1.; s += texture2D(c, v+o*px).rgb*2.; s += texture2D(c, v+vec2(o.x,0.)*px*(i<2?1.5:0.)+vec2(0.,o.y)*px*(i<2?0.:1.5)).rgb; } gl_FragColor = vec4(s/16., 1.); }`, { c: U(null), px: U(new T.Vector2()) });
     this.pUp.blending = T.AdditiveBlending; this.pUp.transparent = true;
-    this.pOut = pass(`uniform sampler2D c, dofT, bl, hf; uniform float exp_, bloom, t, mx; uniform vec2 px;
+    this.pOut = pass(`uniform sampler2D c, dofT, bl, hf; uniform float exp_, bloom, t, mx, notte; uniform vec2 px;
       vec3 agxC(vec3 x){ vec3 a = x*x, b = a*a; return 15.5*b*a - 40.14*b*x + 31.96*b - 6.868*a*x + .4298*a + .1191*x - .00232; }
       vec3 agx(vec3 k){ const mat3 S = mat3(.6274,.0691,.0164,.3293,.9195,.0880,.0433,.0113,.8956), Si = mat3(1.6605,-.1246,-.0182,-.5876,1.1329,-.1006,-.0728,-.0083,1.1187);
         const mat3 I = mat3(.856627153315983,.137318972929847,.11189821299995,.0951212405381588,.761241990602591,.0767994186031903,.0482516061458583,.101439036467562,.811302368396859);
@@ -38,13 +38,14 @@ export class Post {
         k = I*(S*k); k = clamp((log2(max(k, 1e-10))+12.47393)/16.5, 0., 1.); k = agxC(k); float l = dot(k, vec3(.2126,.7152,.0722)); k = pow(max(k, 0.), vec3(1.18)); k = l + 1.28*(k-l); return clamp(Si*pow(max(O*k, 0.), vec3(2.2)), 0., 1.); }
       float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
       void main(){ vec2 e = v-.5; vec2 ca = e*dot(e,e)*.006; vec4 m = texture2D(c, v); vec3 k = vec3(texture2D(c, v+ca).r, m.g, texture2D(c, v-ca).b); if(m.a < .99) k = m.rgb;
-        vec4 b = texture2D(dofT, v); float q = smoothstep(.02, .14, b.a), A = m.a; k = mix(k, b.rgb, q);
+        vec4 b = texture2D(dofT, v); float q = smoothstep(.07, .30, b.a), A = m.a; k = mix(k, b.rgb, q);
         if(q > 0.){ float s = 0., n = 0., a0 = h(gl_FragCoord.xy)*6.28; for(int i=0;i<18;i++){ float r = sqrt((float(i)+.5)/18.), a = float(i)*2.39996+a0; vec2 p = v+vec2(cos(a),sin(a))*r*b.a*mx*2.*px; float w = step(b.a*.7, abs(texture2D(hf, p).a))+.001; s += texture2D(c, p).a*w; n += w; } A = mix(A, s/n, q); }
         float un = smoothstep(.02, .25, A); k *= mix(1., 1./max(A,.02), un); k += texture2D(bl, v).rgb*bloom*mix(.3, 1., A);
          k *= exp_*mix(1., 1.-1.15*dot(e,e), A); k = agx(k);
+        float lg = dot(k, vec3(.3,.6,.1)); k = mix(k, mix(k*vec3(.86,1.02,1.05), k*vec3(1.05,1.,.93), smoothstep(.02,.45,lg)), notte); // color grading: ombre verso il petrolio, luci verso l'ambra
         k = mix(k*12.92, 1.055*pow(k, vec3(.41666))-.055, step(.0031308, k));
         float l = dot(k, vec3(.3,.6,.1)); k += (h(gl_FragCoord.xy + fract(t)*311.)-.5)*(.030*(1.-l)+.008); k *= mix(1., A, un); gl_FragColor = vec4(max(k, 0.), A); }`,
-      { c: U(this.main.texture), dofT: U(this.dof.texture), bl: U(this.mips[0].texture), hf: U(this.half.texture), mx: u.max, exp_: u.exp, bloom: u.bloom, t: u.t, px: u.px });
+      { c: U(this.main.texture), dofT: U(this.dof.texture), bl: U(this.mips[0].texture), hf: U(this.half.texture), mx: u.max, exp_: u.exp, bloom: u.bloom, t: u.t, px: u.px, notte: u.notte });
   }
   size(w, h) {
     this.main.setSize(w, h); this.u.px.value.set(1/w, 1/h); let a = w >> 1, b = h >> 1; this.half.setSize(a, b); this.dof.setSize(a, b); this.pDof.uniforms.hp.value.set(1/a, 1/b);

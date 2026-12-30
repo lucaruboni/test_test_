@@ -1,4 +1,4 @@
-"""Costruisce il set 3D (metri, Z in alto). Usato da bake.py e preview."""
+"""Costruisce la suite d'angolo al piano alto: vetrate, scrivania, monitor, tastiera (metri, Z in alto). Usato da bake.py e preview.py."""
 import bpy, bmesh, math, os, json
 from mathutils import Vector, Matrix
 A = os.environ.get('ASSETS', 'assets')
@@ -142,36 +142,29 @@ def kb_matrix():
     return Matrix.Translation((0, KB['y'], KB['z'])) @ Matrix.Rotation(KB['tilt'], 4, 'X')
 
 # ---------- set ----------
+RM = dict(x0=-3.75, x1=2.25, y0=-3.0, y1=1.5, z0=-.75, z1=1.95, mod=1.5)  # stanza; il modulo di facciata e' 1,5 m
 SCR = dict(w=.60, h=.375, y=.10, z=.35)
 def build():
     S = {}
     M = dict(
-      desk=mat('desk', tex='walnut_veneer', tint=(.62,.50,.42), rough=.38),
-      wall=mat('wall', tex='painted_plaster_wall', tint=(.80,.79,.78), rough=.9),
-      room=mat('room', (.42,.40,.38), .9), dark=mat('darkroom', (.10,.09,.085), .8),
-      alu=mat('alu', (.56,.57,.58), .32, 1), blk=mat('blk', (.018,.018,.02), .35),
-      cer=mat('ceramic', (.80,.77,.71), .22), cof=mat('coffee', (.022,.010,.005), .08),
-      capm=mat('capm', (.055,.057,.062), .55), rub=mat('rub', (.03,.03,.03), .8),
+      desk=mat('desk', (.70,.69,.67), .4), plaster=mat('plaster', (.62,.61,.59), .9), floor=mat('floor', (.10,.065,.045), .35), ceil=mat('ceil', (.72,.72,.71), .9),
+      alu=mat('alu', (.70,.71,.72), .30, 1), blk=mat('blk', (.012,.012,.013), .3), frame=mat('frame', (.035,.036,.04), .4), mobile=mat('mobile', (.09,.06,.045), .5), libro=mat('libro', (.45,.43,.40), .8),
+      capm=mat('capm', (.72,.72,.73), .5), rub=mat('rub', (.03,.03,.03), .8), strip=mat('strip_light', (1,1,1), .5, emit=(1,.70,.42), estr=1),
       led=mat('screen', (0,0,0), .2, emit=(1,1,1), estr=1))
-    # scrivania
-    S['desk'] = box('desk', (1.9,.80,.036), (0,.02,-.018), M['desk'], .004, 4, 1.0, rot=True)
-    S['wall'] = box('wall', (4.2,.02,2.8), (0,.56,.65), M['wall'], 0, uvs=.55)
-    # stanza (solo per rimbalzi e riflessi): parete destra con finestra
-    R = []
-    R.append(box('floor', (4.4,3.4,.02), (0,-1.0,-.75), M['dark'], 0))
-    R.append(box('ceil', (4.4,3.4,.02), (0,-1.0,1.95), M['room'], 0))
-    R.append(box('back', (4.4,.02,2.8), (0,-2.6,.6), M['room'], 0))
-    R.append(box('left', (.02,3.4,2.8), (-2.1,-1.0,.6), M['room'], 0))
-    X = 2.1  # finestra: y da -1.45 a -.05, z .15 .. 1.65
-    y0, y1, z0, z1 = -1.65, .10, .08, 1.60
-    for nm, sy, sz, cy, cz in (('w1', 3.4+.0, z0+.75, -1.0, (z0-.75)/2), ('w2', 3.4, 1.95-z1, -1.0, (1.95+z1)/2),
-                               ('w3', y0+2.6, z1-z0, (y0-2.6)/2, (z0+z1)/2), ('w4', .56-y1, z1-z0, (.56+y1)/2, (z0+z1)/2)):
-        R.append(box(nm, (.10, sy, sz), (X, cy, cz), M['room'], 0))
-    for i in (1, 2): R.append(box(f'mv{i}', (.05,.035,z1-z0), (X, y0+(y1-y0)*i/3, (z0+z1)/2), M['room'], 0))
-    R.append(box('mh', (.05,y1-y0,.035), (X, (y0+y1)/2, z0+(z1-z0)*.62), M['room'], 0))
-    # scaffale scuro alle spalle, dà qualcosa da riflettere
-    for i in range(4): R.append(box(f'sh{i}', (1.5,.28,.03), (-.9,-2.42,-.3+.5*i), M['dark'], 0))
-    S['room'] = R
+    S['desk'] = box('desk', (1.9,.87,.03), (0,.015,-.015), M['desk'], .004, 4)
+    x0, x1, y0, y1, z0, z1, md = [RM[k] for k in ('x0','x1','y0','y1','z0','z1','mod')]; W = []
+    W.append(box('floor', (x1-x0+.3, y1-y0+.3, .06), ((x0+x1)/2, (y0+y1)/2, z0-.03), M['floor'], 0))
+    W.append(box('ceil', (x1-x0+.3, y1-y0+.3, .06), ((x0+x1)/2, (y0+y1)/2, z1+.03), M['ceil'], 0))
+    W.append(box('wl', (.1, y1-y0, z1-z0), (x0-.05, (y0+y1)/2, (z0+z1)/2), M['plaster'], 0)); W.append(box('wb', (x1-x0, .1, z1-z0), ((x0+x1)/2, y0-.05, (z0+z1)/2), M['plaster'], 0))
+    S['wall'] = join(W, 'wall'); F = []
+    for i in range(int((x1-x0)/md)+1): F.append(box(f'mx{i}', (.055,.16,z1-z0), (x1-i*md, y1+.02, (z0+z1)/2), M['frame'], .004, 2))
+    for i in range(1, int((y1-y0)/md)+1): F.append(box(f'my{i}', (.16,.055,z1-z0), (x1+.02, y1-i*md, (z0+z1)/2), M['frame'], .004, 2))
+    for z in (z0+.03, z1-.03): F.append(box(f'tx{z}', (x1-x0,.10,.06), ((x0+x1)/2, y1+.02, z), M['frame'], .004, 2)); F.append(box(f'ty{z}', (.10,y1-y0,.06), (x1+.02, (y0+y1)/2, z), M['frame'], .004, 2))
+    # gambe del tavolo, madia con libri, lama di luce a soffitto
+    for x in (-.86, .86): F.append(box(f'lg{x}', (.03,.74,-z0-.03), (x, .015, (z0-.03)/2), M['frame'], .003, 2))
+    F.append(box('madia', (.42,2.4,.62), (x0+.24, -.55, z0+.36), M['mobile'], .004, 2))
+    for i in range(9): h = .19+.05*((i*7)%4)/3; F.append(box(f'lb{i}', (.16,.030+.012*(i%3),h), (x0+.24, -1.45+.047*i, z0+.67+h/2), M['libro' if i%3 else 'frame'], .002, 1))
+    F.append(box('strip', (1.9,.045,.02), (0, .10, z1-.03), M['strip'], 0)); F.append(box('strip2', (.045,3.2,.02), (x0+.55, -.75, z1-.03), M['strip'], 0))
     # monitor (origine al centro schermo)
     sw, sh, y, z = SCR['w'], SCR['h'], SCR['y'], SCR['z']
     body = slab('mon', sw+.016, sh+.016, .014, .012, M['alu'], .002)
@@ -185,7 +178,7 @@ def build():
     bm = bmesh.new(); vs = [bm.verts.new(p) for p in ((-sw/2,-.0086,-sh/2),(sw/2,-.0086,-sh/2),(sw/2,-.0086,sh/2),(-sw/2,-.0086,sh/2))]
     bm.faces.new(vs); me = D.meshes.new('screen'); bm.to_mesh(me); bm.free()
     scr = link(me, 'screen', M['led']); scr.location = (0, y, z); S['screen'] = scr
-    P = []
+    P = F
     # piede e collo
     f = slab('foot', .24, .19, .007, .018, M['alu'], .0022); f.data.transform(Matrix.Translation((0, y+.055, .0036))); P.append(f)
     nk = slab('neck', .062, .012, z+.03, .0055, M['alu'], .001); nk.data.transform(Matrix.Translation((0, y+.055, (z+.03)/2+.006))); P.append(nk)
@@ -202,32 +195,9 @@ def build():
     kc = loft('kbcase', rings, M['alu']); smooth(kc, 32); kc.data.transform(K); P.append(kc)
     for i, k in enumerate(((-.12,.04),(.12,.04))):
         ft = slab(f'kf{i}', .04, .012, .006, .004, M['rub'], .001); ft.data.transform(Matrix.Translation((k[0], KB['y']+k[1], .003))); P.append(ft)
-    # tazza
-    cx, cy = .335, -.12; prof = [(.0,.0025),(.027,.0025),(.030,.0),(.0325,.0008),(.0355,.005),(.040,.03),(.0415,.06),(.0418,.088),(.0412,.0905),(.0398,.0912),(.0384,.0902),(.0378,.087),(.0372,.06),(.0355,.03),(.031,.0075),(.0,.0065)]
-    seg = 56; rings = [[(max(r,1e-4)*math.cos(2*math.pi*i/seg), max(r,1e-4)*math.sin(2*math.pi*i/seg), zz) for i in range(seg)] for r, zz in prof]
-    mg = loft('mug', rings, M['cer'], False, False); smooth(mg, 60)
-    hr = []
-    for i in range(23):
-        a = math.radians(-100+200*i/22); c = Vector((.0385+.0235*math.cos(a)*1.05, 0, .047+.027*math.sin(a))); dr = Vector((math.cos(a),0,math.sin(a)))
-        hr.append([tuple(c+dr*(.0036*math.cos(t))+Vector((0,.0062*math.sin(t),0))) for t in [2*math.pi*j/16 for j in range(16)]])
-    hd = loft('handle', hr, M['cer']); smooth(hd, 60)
-    cf = loft('cof', [[(.0374*s*math.cos(2*math.pi*i/seg), .0374*s*math.sin(2*math.pi*i/seg), .074+(.0008 if s==1 else 0)) for i in range(seg)] for s in (1,.95,.01)], M['cof'], False, True); smooth(cf, 60)
-    mug = join([mg, hd, cf], 'mugj'); mug.data.transform(Matrix.Translation((cx,cy,0)) @ Matrix.Rotation(math.radians(-38),4,'Z')); boxuv(mug); P.append(mug)
-    # modelli Poly Haven (CC0)
-    def imp(n, pick, T):
-        before = set(D.objects); bpy.ops.import_scene.gltf(filepath=f'{A}/models/{n}/{n}.gltf')
-        out = []
-        for o in [o for o in D.objects if o not in before]:
-            if o.type == 'MESH' and (pick is None or o.name in pick):
-                me = o.data; me.transform(o.matrix_world); o.parent = None; o.matrix_world = Matrix.Identity(4); me.transform(T); out.append(o)
-            elif o.type != 'MESH' or pick: 
-                D.objects.remove(o)
-        return out
-    RZ = lambda d: Matrix.Rotation(math.radians(d), 4, 'Z'); T = Matrix.Translation
-    lamp = imp('desk_lamp_arm_01', None, T((-.52,.27,.0)) @ RZ(float(os.environ.get('LR', -120)))); S['lampobj'] = lamp
-    P += lamp
-    P += imp('potted_plant_04', None, T((.50,.24,0)) @ RZ(40))
-    P += imp('office_notepads', ['office_notepads_a4_stack'], T((-.40,-.19,0)) @ RZ(9) @ T((.45,-.175,0)))
+    before = set(D.objects); bpy.ops.import_scene.gltf(filepath=f'{A}/models/potted_plant_04/potted_plant_04.gltf')   # Poly Haven, CC0
+    for o in [o for o in D.objects if o not in before]:
+        if o.type == 'MESH': o.data.transform(o.matrix_world); o.parent = None; o.matrix_world = Matrix.Identity(4); o.data.transform(Matrix.Translation((x0+.24, .25, z0+.67)) @ Matrix.Scale(1.7, 4)); P.append(o)
     S['props'] = P; S['M'] = M
     # tasti a riposo
     caps = {}; S['caps'] = caps; inst = []
@@ -247,36 +217,17 @@ def join(objs, name):
     return o
 
 # ---------- luci: tre set che si sommano (light mixing) ----------
-def lamp_head(S):
-    """centro della lampadina, dal materiale emissivo del modello"""
-    o = [o for o in S['props'] + [S.get('propsj')] if o and any('_light' in (m.name if m else '') for m in o.data.materials)][0]
-    i = [k for k, m in enumerate(o.data.materials) if '_light' in m.name][0]
-    ps = [p for p in o.data.polygons if p.material_index == i]
-    c = sum((p.center for p in ps), Vector())/len(ps); print('LAMPN', sum((p.normal for p in ps if p.normal.z<0), Vector()).normalized(), [round(min(p.center[k] for p in ps),3) for k in range(3)], [round(max(p.center[k] for p in ps),3) for k in range(3)]); return o, i, c
-
-def lights(S, which, head):
+LAMP = (0, .10, 1.88)
+def lights(S, which):
     s = bpy.context.scene
     for o in [o for o in D.objects if o.type == 'LIGHT']: D.objects.remove(o)
-    bg = s.world.node_tree.nodes['Background']; bg.inputs[1].default_value = 0
-    scr = S['M']['led'].node_tree.nodes['Principled BSDF']; scr.inputs['Emission Strength'].default_value = 0
-    def add(kind, name, energy, col, loc, rot=None, **k):
-        l = D.lights.new(name, kind); l.energy = energy; l.color = col
-        for a, b in k.items(): setattr(l, a, b)
-        o = D.objects.new(name, l); bpy.context.collection.objects.link(o); o.location = loc
-        if rot is not None: o.rotation_euler = rot
-        return o
-    if 'lamp' in which:
-        d = Vector((float(os.environ.get('LDX','.45')), float(os.environ.get('LDY','-.30')), -1)).normalized()
-        o = add('SPOT', 'lamp', 14, (1,.62,.30), Vector((head.x-.012, head.y, .632)), d.to_track_quat('-Z','Y').to_euler(), spot_size=math.radians(150), spot_blend=.6, shadow_soft_size=.022)
-        bg.inputs[0].default_value = (.10,.17,.34,1); bg.inputs[1].default_value = .10
-    if 'mon' in which:
-        scr.inputs['Emission Strength'].default_value = 1.6
-        add('AREA', 'bias', 1.1, (1,1,1), (0, SCR['y']+.03, SCR['z']), Vector((0,1,0)).to_track_quat('-Z','Y').to_euler(), shape='RECTANGLE', size=.50, size_y=.28)
-    if 'dawn' in which:
-        d = Vector((-1.0, .62, -.36)).normalized()
-        add('SUN', 'sun', 7.5, (1,.60,.34), (3,-1,1), d.to_track_quat('-Z','Y').to_euler(), angle=math.radians(1.2))
-        bg.inputs[0].default_value = (.60,.66,.86,1); bg.inputs[1].default_value = 2.2
-        add('AREA', 'portal', 0.001, (1,1,1), (2.05,-.8,.85), Vector((-1,0,0)).to_track_quat('-Z','Y').to_euler(), size=1)
+    bg = s.world.node_tree.nodes['Background']; bg.inputs[0].default_value = (1,1,1,1); bg.inputs[1].default_value = 0
+    E = lambda m: S['M'][m].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+    E('led').default_value = 1.6 if 'mon' in which else 0; E('strip').default_value = 14 if 'lamp' in which else 0
+    if 'lamp' in which: bg.inputs[0].default_value = (.35,.50,.62,1); bg.inputs[1].default_value = .035   # nebbia della citta'
+    if 'dawn' in which:   # alba in controluce, da dietro a destra
+        d = Vector((-1.0, -.95, -.42)).normalized(); l = D.lights.new('sun', 'SUN'); l.energy = 6; l.color = (1,.66,.42); l.angle = math.radians(1.5); o = D.objects.new('sun', l); bpy.context.collection.objects.link(o); o.rotation_euler = d.to_track_quat('-Z','Y').to_euler()
+        bg.inputs[0].default_value = (.92,.80,.80,1); bg.inputs[1].default_value = 1.5
 
 def camera(loc, tgt, lens=35, res=(960,600)):
     s = bpy.context.scene; c = D.cameras.new('c'); c.lens = lens; o = D.objects.new('c', c); bpy.context.collection.objects.link(o)

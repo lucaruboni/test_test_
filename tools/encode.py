@@ -13,8 +13,9 @@ for l in ('lamp','mon','dawn'):
         f = f'{S}/{n}_{l}.npy'
         if not os.path.exists(f): print('manca', f); continue
         a = np.load(f)[::-1]; a = den(a, n in ('desk','wall'))
-        sc = float(np.percentile(a, 99.95)); q = np.sqrt(np.clip(a/sc, 0, 1))
-        q = q*255 + np.random.default_rng(1).random(q.shape)-.5+.0; Image.fromarray(np.clip(q+.5,0,255).astype(np.uint8)).save(f'{OUT}/{n}_{l}.webp', quality=88, method=6); meta['lm'][f'{n}_{l}'] = round(sc, 5)
+        sc = float(np.percentile(a, {'wall': 98.8, 'props': 99}.get(n, 99.95)))   # la lampada non deve mangiarsi la gamma delle pareti; a = a*np.minimum(1, sc/np.maximum(a.max(2, keepdims=True), 1e-6))   # taglio che conserva la tinta
+        q = np.sqrt(np.clip(a/sc, 0, 1))
+        q = q*255 + np.random.default_rng(1).random(q.shape)-.5+.0; Image.fromarray(np.clip(q+.5,0,255).astype(np.uint8)).save(f'{OUT}/{n}_{l}.webp', quality=93, method=6); meta['lm'][f'{n}_{l}'] = round(sc, 5)
     e = np.load(f'{S}/env_{l}.npy')[::-1].copy()
     if l == 'mon': m = cv2.dilate((e.min(2) > 1.3).astype(np.uint8), np.ones((5,5))); e[m > 0] = .01   # lo schermo è riflesso analiticamente
     e = np.roll(e, -e.shape[1]//4, 1); e = cv2.resize(e, (512,256), interpolation=cv2.INTER_AREA); e = np.minimum(e, 60)

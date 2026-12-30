@@ -1,496 +1,216 @@
 {
- "projects": [
-  {
-   "slug": "borgo-germoglio",
-   "title": "Borgo Germoglio",
-   "host": "Laravel + Vue.js",
-   "period": {
-    "en": "~2 yrs ago",
-    "it": "~2 anni fa"
-   },
-   "tag": {
-    "en": "Hospitality · CMS",
-    "it": "Ospitalità · CMS"
-   },
-   "url": "",
-   "tech": [
-    "Laravel",
-    "Filament",
-    "Vue.js",
-    "Vite",
-    "Docker",
-    "AWS",
-    "Oracle Cloud"
-   ],
-   "desc": {
-    "en": "Complete CMS for a village and agritourism: Laravel/Filament admin panel and a public Vue.js site, from the first deploy to the move to Oracle Cloud.",
-    "it": "CMS completo per un borgo e agriturismo: pannello di amministrazione in Laravel/Filament e sito pubblico in Vue.js, dal primo deploy al passaggio su Oracle Cloud."
-   },
-   "lead": {
-    "en": "A complete CMS with a Laravel/Filament back end and a Vite (Vue.js) front end, split into an admin side (subdomain) and a client side (public domain). It was first deployed on AWS (EC2 + S3); about two years later I proposed moving it to Oracle Always Free with Docker and handled the migration, bringing hosting costs down to zero.",
-    "it": "CMS completo con backend in Laravel/Filament e frontend in Vite (Vue.js), separato in admin side (sottodominio) e client side (dominio pubblico). Deploy iniziale su AWS (EC2 + S3); dopo circa due anni ho proposto al cliente il passaggio a Oracle Always Free con Docker, gestendo la migrazione per azzerare i costi di hosting."
-   },
-   "points": {
-    "it": [
-     "Pannello di amministrazione in Laravel + Filament su un sottodominio dedicato",
-     "Sito pubblico in Vue.js con Vite, separato dal back office",
-     "Primo deploy su AWS (EC2 + S3)",
-     "Migrazione proposta e gestita da me su Oracle Always Free con Docker, per azzerare i costi di hosting"
-    ],
-    "en": [
-     "Laravel + Filament admin panel on its own subdomain",
-     "Public Vue.js site built with Vite, separate from the back office",
-     "First deployed on AWS (EC2 + S3)",
-     "Migration to Oracle Always Free with Docker, which I proposed and handled to cut hosting costs to zero"
-    ]
-   },
-   "role": {
-    "it": "Progetto realizzato interamente da me: analisi con il cliente, sviluppo, deploy e migrazione.",
-    "en": "Built entirely by me: requirements with the client, development, deployment and migration."
-   },
-   "shots": []
-  },
-  {
-   "slug": "hotel-pandizenzero",
-   "title": "Hotel Pandizenzero",
-   "host": "hotelpandizenzero.it",
-   "period": {
-    "en": "2023–24 · @in3pida",
-    "it": "2023–24 · @in3pida"
-   },
-   "tag": {
-    "en": "Hospitality · Web",
-    "it": "Ospitalità · Web"
-   },
-   "url": "https://hotelpandizenzero.it",
-   "tech": [
-    "WordPress",
-    "JavaScript",
-    "SCSS"
-   ],
-   "desc": {
-    "en": "Hotel website built with the in3pida team during my internship.",
-    "it": "Sito dell’hotel realizzato con il team di in3pida durante il tirocinio."
-   },
-   "lead": {
-    "en": "Hotel website built in WordPress during my internship at in3pida: a custom theme with a strongly graphic design, developed together with copywriters and web designers.",
-    "it": "Sito dell’hotel realizzato in WordPress durante il tirocinio in in3pida: un tema personalizzato con un design fortemente grafico, sviluppato insieme a copywriter e web designer."
-   },
-   "points": {
-    "it": [
-     "Personalizzazione di tema e plugin WordPress sul design del team",
-     "Sviluppo front-end in PHP, HTML, SCSS e JavaScript",
-     "Lavoro a stretto contatto con copywriter e web designer"
-    ],
-    "en": [
-     "Customised the WordPress theme and plugins around the team’s design",
-     "Front-end development in PHP, HTML, SCSS and JavaScript",
-     "Close collaboration with copywriters and web designers"
-    ]
-   },
-   "role": {
-    "it": "Sviluppo WordPress e front-end come parte del team in3pida, durante il tirocinio.",
-    "en": "WordPress and front-end development as part of the in3pida team, during my internship."
-   },
-   "shots": []
-  },
-  {
-   "slug": "hotel-adlon",
-   "title": "Hotel Adlon",
-   "host": "@in3pida",
-   "period": {
-    "en": "2023–24 · @in3pida",
-    "it": "2023–24 · @in3pida"
-   },
-   "tag": {
-    "en": "Hospitality · Web",
-    "it": "Ospitalità · Web"
-   },
-   "url": "",
-   "tech": [
-    "PHP",
-    "JavaScript",
-    "CSS"
-   ],
-   "desc": {
-    "en": "Hotel web presence delivered as part of the in3pida team.",
-    "it": "Presenza web dell’hotel realizzata come parte del team in3pida."
-   },
-   "lead": {
-    "en": "Hotel website delivered as part of the in3pida team during my internship, customising the theme around a strongly graphic design.",
-    "it": "Sito dell’hotel realizzato come parte del team in3pida durante il tirocinio, personalizzando il tema su un design fortemente grafico."
-   },
-   "points": {
-    "it": [
-     "Personalizzazione di tema e plugin WordPress sul design del team",
-     "Sviluppo front-end in PHP, HTML, SCSS e JavaScript",
-     "Lavoro a stretto contatto con copywriter e web designer"
-    ],
-    "en": [
-     "Customised the WordPress theme and plugins around the team’s design",
-     "Front-end development in PHP, HTML, SCSS and JavaScript",
-     "Close collaboration with copywriters and web designers"
-    ]
-   },
-   "role": {
-    "it": "Sviluppo WordPress e front-end come parte del team in3pida, durante il tirocinio.",
-    "en": "WordPress and front-end development as part of the in3pida team, during my internship."
-   },
-   "shots": []
-  },
-  {
-   "slug": "sommelier-click",
-   "title": "Sommelier.click",
-   "host": "sommelier.click",
-   "period": {
-    "en": "Then",
-    "it": "Poi"
-   },
-   "tag": {
-    "en": "Product · SaaS",
-    "it": "Prodotto · SaaS"
-   },
-   "url": "https://sommelier.click",
-   "tech": [
-    "Python",
-    "FastAPI",
-    "Vue.js",
-    "Docker",
-    "Oracle Cloud",
-    "Multi-tenant"
-   ],
-   "desc": {
-    "en": "Web app for restaurateurs to manage beverage stock and the wine cellar from their phone, with wine cards for staff and a QR digital menu.",
-    "it": "Web app per ristoratori che gestisce da mobile magazzino beverage e cantina vini, con schede vino per lo staff e menu digitale via QR."
-   },
-   "lead": {
-    "en": "A web app for Italian restaurateurs to manage beverage stock and the wine cellar from their phone: alerts for new orders, low stock and wines worth pushing, plus wine cards with photos and descriptions both for staff and for a digital menu via QR code or print.",
-    "it": "Web app per ristoratori italiani per gestire da mobile magazzino beverage e cantina vini: alert per nuovi ordini, scorte in esaurimento e vini strategici da spingere, e schede vino con foto e descrizioni sia per lo staff sia per il menu digitale via QR o stampato."
-   },
-   "points": {
-    "it": [
-     "Schede vino con foto e storytelling per lo staff, che aiutano a vendere",
-     "Menu digitale via QR o stampato",
-     "Collegamento ai fornitori per il rifornimento, calcolatore costi e generatore prezzi",
-     "Incentivi sulle vendite per il personale",
-     "Architettura multi-tenant con ruoli (cameriere / responsabile) e dashboard del titolare su vendite e spese"
-    ],
-    "en": [
-     "Wine cards with photos and storytelling that help staff sell",
-     "Digital menu via QR code or print",
-     "Supplier links for restocking, cost calculator and price generator",
-     "Sales incentives for staff",
-     "Multi-tenant architecture with roles (waiter / manager) and an owner dashboard for sales and costs"
-    ]
-   },
-   "role": {
-    "it": "Prodotto ideato e sviluppato da me, con l’aiuto di agenti GitHub Copilot per coding, test, refactoring e documentazione.",
-    "en": "Designed and built by me, with GitHub Copilot agents helping with coding, testing, refactoring and documentation."
-   },
-   "shots": []
-  },
-  {
-   "slug": "torre-san-bartolo",
-   "title": "Torre San Bartolo",
-   "host": "torresanbartolo.com",
-   "period": {
-    "en": "More recent",
-    "it": "Più recente"
-   },
-   "tag": {
-    "en": "Hospitality · WordPress",
-    "it": "Ospitalità · WordPress"
-   },
-   "url": "https://torresanbartolo.com",
-   "tech": [
-    "WordPress",
-    "Custom theme",
-    "PHP",
-    "Docker",
-    "Hostinger"
-   ],
-   "desc": {
-    "en": "Website for a B&B in the Marche region set in an ancient tower, with a custom WordPress theme I built from scratch.",
-    "it": "Sito per un B&B nelle Marche ospitato in una torre antica, con tema WordPress custom sviluppato interamente da me."
-   },
-   "lead": {
-    "en": "A WordPress site with a custom theme I built entirely myself, for a B&B in the Marche region set in an ancient tower. Modern design with a full-screen hero, essential copy and immersive photos. Fun fact: Lucio Dalla, a family friend of the owners, was among the tower’s historic guests.",
-    "it": "Sito WordPress con tema custom sviluppato interamente da me per un B&B nelle Marche, ospitato in una torre antica. Design moderno con hero a piena pagina, testi essenziali e foto immersive. Una curiosità: tra gli ospiti storici della torre c’è stato Lucio Dalla, amico di famiglia dei proprietari."
-   },
-   "points": {
-    "it": [
-     "Tema WordPress custom sviluppato da zero",
-     "Hero a piena pagina, testi essenziali e foto immersive",
-     "Progetto predisposto per Docker e Oracle Always Free",
-     "Deploy su hosting Hostinger, su scelta del cliente"
-    ],
-    "en": [
-     "Custom WordPress theme built from scratch",
-     "Full-screen hero, essential copy and immersive photos",
-     "Ready for Docker and Oracle Always Free",
-     "Deployed on Hostinger, at the client’s request"
-    ]
-   },
-   "role": {
-    "it": "Tema custom e messa online realizzati interamente da me.",
-    "en": "Custom theme and deployment done entirely by me."
-   },
-   "shots": []
-  },
-  {
-   "slug": "alusonic",
-   "title": "Alusonic",
-   "host": "alusonic.com",
-   "featured": 2,
-   "period": {
-    "en": "Recent",
-    "it": "Recente"
-   },
-   "tag": {
-    "en": "International brand · WordPress",
-    "it": "Brand internazionale · WordPress"
-   },
-   "url": "https://alusonic.com",
-   "tech": [
-    "WordPress",
-    "Custom theme",
-    "PHP",
-    "JavaScript",
-    "Cookie consent",
-    "Google Site Kit"
-   ],
-   "desc": {
-    "en": "Official website of Alusonic, the Italian maker of handmade aluminium basses and guitars played by artists such as Muse’s Chris Wolstenholme. Custom WordPress theme built entirely by me.",
-    "it": "Sito ufficiale di Alusonic, marchio italiano di bassi e chitarre in alluminio fatti a mano, scelto da artisti come Chris Wolstenholme dei Muse. Tema WordPress custom sviluppato interamente da me."
-   },
-   "lead": {
-    "en": "Official website of Alusonic, the Italian brand of handmade aluminium basses and guitars since 2010, internationally recognised and played by artists such as Chris Wolstenholme (Muse) and Cass Lewis (Skunk Anansie), who has a signature model. I built the custom WordPress theme from scratch, in English for an international audience.",
-    "it": "Sito ufficiale di Alusonic, marchio italiano di bassi e chitarre in alluminio fatti a mano dal 2010, riconosciuto a livello internazionale e scelto da artisti come Chris Wolstenholme (Muse) e Cass Lewis (Skunk Anansie), che ha un modello signature. Ho sviluppato da zero il tema WordPress custom, in inglese per un pubblico internazionale."
-   },
-   "points": {
-    "it": [
-     "Tema WordPress custom scritto da zero, in inglese per un pubblico internazionale",
-     "Design scuro con video reel nell’hero e nel mega menu",
-     "Catalogo modelli con schede tecniche strutturate per ogni strumento",
-     "Pagine artisti, gallerie foto e video, showroom e riparazioni",
-     "Modale “Request Info” per le richieste di contatto",
-     "Consenso ai cookie: i video YouTube si caricano solo dopo l’accettazione",
-     "SEO tecnica: Open Graph, Twitter Card, URL canonici e Google Site Kit"
-    ],
-    "en": [
-     "Custom WordPress theme written from scratch, in English for an international audience",
-     "Dark design with a video reel in the hero and the mega menu",
-     "Models catalogue with structured spec sheets for every instrument",
-     "Artist pages, photo and video galleries, showrooms and repairs",
-     "“Request Info” modal for contact requests",
-     "Cookie consent: YouTube videos load only after acceptance",
-     "Technical SEO: Open Graph, Twitter Cards, canonical URLs and Google Site Kit"
-    ]
-   },
-   "role": {
-    "it": "Tema custom sviluppato interamente da me.",
-    "en": "Custom theme built entirely by me."
-   },
-   "cover": 0,
-   "shots": [
-    {
-     "src": "public/screenshots/alusonic/alusonic-home-desktop.webp",
-     "kind": "desktop",
-     "alt": {
-      "it": "Home page con il video reel nell’hero",
-      "en": "Home page with the video reel in the hero"
-     }
-    },
-    {
-     "src": "public/screenshots/alusonic/alusonic-modelli-desktop.webp",
-     "kind": "desktop",
-     "alt": {
-      "it": "Catalogo dei modelli",
-      "en": "Models catalogue"
-     }
-    },
-    {
-     "src": "public/screenshots/alusonic/alusonic-modello-django-supreme-carbon-desktop.webp",
-     "kind": "desktop",
-     "alt": {
-      "it": "Scheda del Django Supreme Carbon, modello signature di Cass Lewis",
-      "en": "Django Supreme Carbon page, Cass Lewis’s signature model"
-     }
-    },
-    {
-     "src": "public/screenshots/alusonic/alusonic-artisti-desktop.webp",
-     "kind": "desktop",
-     "alt": {
-      "it": "Pagina artisti",
-      "en": "Artists page"
-     }
-    },
-    {
-     "src": "public/screenshots/alusonic/alusonic-home-mobile.webp",
-     "kind": "mobile",
-     "alt": {
-      "it": "Home da smartphone",
-      "en": "Home on a smartphone"
-     }
-    },
-    {
-     "src": "public/screenshots/alusonic/alusonic-modelli-mobile.webp",
-     "kind": "mobile",
-     "alt": {
-      "it": "Catalogo da smartphone",
-      "en": "Catalogue on a smartphone"
-     }
-    },
-    {
-     "src": "public/screenshots/alusonic/alusonic-modello-django-supreme-carbon-mobile.webp",
-     "kind": "mobile",
-     "alt": {
-      "it": "Scheda modello da smartphone",
-      "en": "Model page on a smartphone"
-     }
-    },
-    {
-     "src": "public/screenshots/alusonic/alusonic-artisti-mobile.webp",
-     "kind": "mobile",
-     "alt": {
-      "it": "Artisti da smartphone",
-      "en": "Artists on a smartphone"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "whatsapp-reservation-bot",
-   "title": {
-    "it": "Bot prenotazioni WhatsApp — Sol y Mar",
-    "en": "WhatsApp booking bot — Sol y Mar"
-   },
-   "host": "ristorantesolymar.it/prenota",
-   "featured": 1,
-   "period": {
-    "en": "Latest · live",
-    "it": "Ultimo · in produzione"
-   },
-   "tag": {
-    "en": "Automation · Restaurants",
-    "it": "Automazione · Ristorazione"
-   },
-   "url": "https://ristorantesolymar.it/prenota/",
-   "tech": [
-    "Python",
-    "WhatsApp Business API",
-    "Stripe",
-    "Docker",
-    "Oracle Cloud",
-    "Tailscale"
-   ],
-   "desc": {
-    "en": "Live WhatsApp bot handling bookings for Sol y Mar, a seafront fish restaurant in Riccione: guided requests, Stripe pre-authorisation above set thresholds and confirmation by the restaurant.",
-    "it": "Bot WhatsApp in produzione per le prenotazioni di Sol y Mar, ristorante di pesce sul mare a Riccione: richiesta guidata, pre-autorizzazione Stripe sopra soglia e conferma del ristoratore."
-   },
-   "lead": {
-    "en": "A WhatsApp Business bot, live in production, that handles bookings for Sol y Mar, a seafront fish restaurant in Riccione. Guests build their request with buttons and guided text input; above set thresholds a Stripe pre-authorisation is required. Every request is sent to the restaurant and its linked numbers, who accept it based on availability. It also handles events, parties and special fixed-price tables, noticeably reducing the load of phone bookings.",
-    "it": "Bot su WhatsApp Business in produzione per le prenotazioni di Sol y Mar, ristorante di pesce sul mare a Riccione: il cliente compone la richiesta tramite bottoni e input di testo guidato e, oltre determinate soglie, viene richiesta una pre-autorizzazione via Stripe. Ogni richiesta viene notificata al ristoratore e ai numeri collegati, che la accettano in base alla disponibilità. Gestisce anche eventi, feste e tavoli speciali a prezzo fisso, alleggerendo sensibilmente il carico delle prenotazioni telefoniche."
-   },
-   "points": {
-    "it": [
-     "Richiesta di prenotazione composta in chat con bottoni e input di testo guidato",
-     "Pre-autorizzazione con Stripe oltre determinate soglie",
-     "Notifica di ogni richiesta al ristoratore e ai numeri collegati, che la accettano in base alla disponibilità",
-     "Gestione di eventi, feste e tavoli speciali a prezzo fisso",
-     "Servizio containerizzato con Docker su Oracle Cloud, con Tailscale",
-     "Alleggerisce sensibilmente il carico delle prenotazioni telefoniche"
-    ],
-    "en": [
-     "Booking requests built in the chat with buttons and guided text input",
-     "Stripe pre-authorisation above set thresholds",
-     "Every request is sent to the restaurant and its linked numbers, who accept it based on availability",
-     "Handles events, parties and special fixed-price tables",
-     "Containerised with Docker on Oracle Cloud, with Tailscale",
-     "Noticeably reduces the load of phone bookings"
-    ]
-   },
-   "role": {
-    "it": "Progetto sviluppato da me: analisi con il ristorante, sviluppo del bot, integrazioni con WhatsApp e Stripe e messa in produzione.",
-    "en": "Built by me: requirements with the restaurant, bot development, WhatsApp and Stripe integrations and the production rollout."
-   },
-   "flow": {
-    "it": [
-     "Il cliente compone la richiesta in chat",
-     "Pre-autorizzazione Stripe sopra soglia",
-     "Il ristoratore conferma in base alla disponibilità"
-    ],
-    "en": [
-     "The guest builds the request in the chat",
-     "Stripe pre-authorisation above a threshold",
-     "The restaurant confirms based on availability"
-    ]
-   },
-   "note": {
-    "it": "Le prime due schermate sono la pagina di prenotazione sul sito del ristorante; le altre mostrano il messaggio composto dal cliente, la chat con il bot e la dashboard dello staff (immagini dal video promozionale del prodotto).",
-    "en": "The first two screenshots are the booking page on the restaurant’s website; the others show the message the guest composes, the chat with the bot and the staff dashboard (images from the product’s promo video)."
-   },
-   "shots": [
-    {
-     "src": "public/screenshots/solymar/solymar-prenota-desktop.webp",
-     "kind": "desktop",
-     "alt": {
-      "it": "Pagina di prenotazione: scelta del numero di persone",
-      "en": "Booking page: choosing the number of guests"
-     }
-    },
-    {
-     "src": "public/screenshots/solymar/solymar-prenota-mobile.webp",
-     "kind": "mobile",
-     "alt": {
-      "it": "Pagina di prenotazione da smartphone",
-      "en": "Booking page on a smartphone"
-     }
-    },
-    {
-     "src": "public/screenshots/solymar/solymar-bot-form-mobile.webp",
-     "kind": "mobile",
-     "w": 360,
-     "h": 712,
-     "alt": {
-      "it": "Il cliente rivede il messaggio prima di inviarlo su WhatsApp",
-      "en": "The guest reviews the message before sending it on WhatsApp"
-     }
-    },
-    {
-     "src": "public/screenshots/solymar/solymar-bot-chat-mobile.webp",
-     "kind": "mobile",
-     "w": 360,
-     "h": 712,
-     "alt": {
-      "it": "La chat WhatsApp: il bot riassume la richiesta e chiede conferma",
-      "en": "The WhatsApp chat: the bot summarises the request and asks for confirmation"
-     }
-    },
-    {
-     "src": "public/screenshots/solymar/solymar-staff-gruppo-tablet.webp",
-     "kind": "mobile",
-     "w": 470,
-     "h": 640,
-     "alt": {
-      "it": "Dashboard dello staff: dettaglio di un gruppo da approvare, con il link Stripe",
-      "en": "Staff dashboard: a group booking awaiting approval, with the Stripe link"
-     }
-    },
-    {
-     "src": "public/screenshots/solymar/solymar-staff-calendario-tablet.webp",
-     "kind": "mobile",
-     "w": 470,
-     "h": 640,
-     "alt": {
-      "it": "Dashboard dello staff: calendario della settimana con i coperti",
-      "en": "Staff dashboard: the week’s calendar with covers"
-     }
-    }
-   ]
-  }
+ "colori": [
+  [
+   "#d2601f",
+   "Arancio",
+   "Orange"
+  ],
+  [
+   "#e9e6df",
+   "Osso",
+   "Bone"
+  ],
+  [
+   "#1f6f8b",
+   "Adriatico",
+   "Adriatic"
+  ],
+  [
+   "#b3202e",
+   "Lambrusco",
+   "Lambrusco"
+  ],
+  [
+   "#d9a400",
+   "Ottone",
+   "Brass"
+  ]
  ],
- "skills": [
+ "monitor": {
+  "frase": [
+   "Siti e automazioni su misura.",
+   "Websites and automations."
+  ],
+  "bottone": [
+   "Guarda i lavori",
+   "See the work"
+  ]
+ },
+ "top": {
+  "titolo": [
+   "Basta chiedere.",
+   "Just ask."
+  ],
+  "testo": [
+   "Tu mi dici cosa ti serve. Io lo costruisco.",
+   "You tell me what you need. I build it."
+  ]
+ },
+ "voce": [
+  [
+   "Tu lo dici, il sito prende forma",
+   "You say it, the site takes shape"
+  ],
+  [
+   "Un colore, e cambia tutta la stanza",
+   "One colour, and the whole room changes"
+  ]
+ ],
+ "prova": {
+  "titolo": [
+   "Scegli il tuo colore.",
+   "Pick your colour."
+  ]
+ },
+ "lavori": {
+  "titolo": [
+   "Sette lavori. Sette caratteri diversi.",
+   "Seven projects. Seven personalities."
+  ]
+ },
+ "alba": {
+  "titolo": [
+   "Sei online.",
+   "You’re live."
+  ],
+  "testo": [
+   "Buongiorno.",
+   "Good morning."
+  ]
+ },
+ "chi": {
+  "titolo": [
+   "Prima cucinavo.",
+   "I used to cook."
+  ],
+  "testo": [
+   "Sei anni nelle cucine di Riccione, fino a capopartita in un ristorante di alta cucina. Lì ho imparato i tempi, l’ordine e cosa serve a chi accoglie la gente tutto il giorno. Oggi faccio siti con la stessa testa. Sono Luca, piacere.",
+   "Six years in Riccione’s kitchens, up to chef de partie in a fine-dining restaurant. That is where I learned timing, order and what people who welcome guests all day really need. Today I build websites the same way. I’m Luca, nice to meet you."
+  ]
+ },
+ "servizi": {
+  "titolo": [
+   "Cosa posso fare per te.",
+   "What I can do for you."
+  ],
+  "voci": [
+   [
+    [
+     "Il tuo sito",
+     "Your website"
+    ],
+    [
+     "Disegnato per te, veloce, bello anche sul telefono.",
+     "Designed for you, fast, and just as good on a phone."
+    ]
+   ],
+   [
+    [
+     "Le prenotazioni",
+     "Your bookings"
+    ],
+    [
+     "I clienti scrivono su WhatsApp, un assistente raccoglie la richiesta a qualsiasi ora. Tu confermi.",
+     "Guests write on WhatsApp and an assistant takes the request at any hour. You confirm."
+    ]
+   ],
+   [
+    [
+     "Il lavoro dietro",
+     "The work behind it"
+    ],
+    [
+     "Magazzino, menu, contenuti: un pannello semplice, che il tuo team usa volentieri.",
+     "Stock, menus, content: one simple panel your team will be happy to use."
+    ]
+   ],
+   [
+    [
+     "La messa online",
+     "Going live"
+    ],
+    [
+     "Server, pubblicazione, aggiornamenti: ci penso io. A te resta l’indirizzo da dare in giro.",
+     "Servers, publishing, updates: I take care of it. You just share the address."
+    ]
+   ]
+  ]
+ },
+ "percorso": {
+  "titolo": [
+   "Come ci sono arrivato.",
+   "How I got here."
+  ],
+  "voci": [
+   [
+    [
+     "2024, oggi",
+     "2024, now"
+    ],
+    [
+     "Lavoro in proprio",
+     "On my own"
+    ],
+    [
+     "Siti e automazioni per attività locali e marchi internazionali. Tra gli ultimi, Alusonic e Sol y Mar.",
+     "Websites and automations for local businesses and international brands. Most recently Alusonic and Sol y Mar."
+    ]
+   ],
+   [
+    [
+     "2023, 2024",
+     "2023, 2024"
+    ],
+    [
+     "in3pida",
+     "in3pida"
+    ],
+    [
+     "Siti di hotel dalla grafica forte, insieme a designer e copywriter.",
+     "Hotel websites with a bold look, together with designers and copywriters."
+    ]
+   ],
+   [
+    [
+     "2022",
+     "2022"
+    ],
+    [
+     "Boolean",
+     "Boolean"
+    ],
+    [
+     "Settecento ore per imparare a costruire siti e applicazioni.",
+     "Seven hundred hours learning to build websites and apps."
+    ]
+   ],
+   [
+    [
+     "2017, 2023",
+     "2017, 2023"
+    ],
+    [
+     "Cuoco",
+     "Chef"
+    ],
+    [
+     "Ristoranti e hotel di Riccione.",
+     "Restaurants and hotels in Riccione."
+    ]
+   ]
+  ]
+ },
+ "contatti": {
+  "titolo": [
+   "Hai un’idea? Dimmela.",
+   "Got an idea? Tell me."
+  ],
+  "testo": [
+   "Ti rispondo entro un giorno.",
+   "I’ll reply within a day."
+  ]
+ },
+ "strumenti": [
   "PHP",
   "Laravel",
   "Filament",
@@ -511,224 +231,337 @@
   "Docker",
   "Git"
  ],
- "dict": {
-  "en": {
-   "nav": {
-    "work": "Work",
-    "about": "About",
-    "services": "Services",
-    "experience": "Experience",
-    "contact": "Contact"
-   },
-   "hero": {
-    "kicker": "FULL-STACK DEVELOPER — ITALY",
-    "l1": "LUCA",
-    "l2": "RUBONI",
-    "tag": "I build fast, reliable web products end to end — from Laravel back ends to Vue front ends, cloud and automation.",
-    "cta1": "View work",
-    "cta2": "Get in touch"
-   },
-   "scroll": "Scroll",
-   "work": {
-    "label": "SELECTED WORK",
-    "title": "Projects",
-    "sub": "A selection of products, sites and automations I have designed and shipped.",
-    "visit": "Visit",
-    "caseStudy": "Case study",
-    "back": "← Back",
-    "featured": "FEATURED",
-    "all": "ALL PROJECTS",
-    "badge": "Featured",
-    "what": "WHAT I DID",
-    "role": "MY ROLE",
-    "stack": "STACK",
-    "shots": "SCREENSHOTS",
-    "flowTitle": "HOW IT WORKS",
-    "open": "Open project"
-   },
-   "about": {
-    "label": "ABOUT",
-    "title": "Full-stack, front to back.",
-    "p1": "I’m Luca, a full-stack developer who likes owning a product across the whole stack — architecture, APIs, interfaces and the infrastructure underneath.",
-    "p2": "Most of my work lives in hospitality and product web apps: booking flows, content platforms, dashboards and the automations that keep them running."
-   },
-   "services": {
-    "label": "WHAT I DO",
-    "title": "Services",
-    "items": [
-     {
-      "n": "01",
-      "ti": "Full-stack web apps",
-      "de": "End-to-end applications with Laravel & Filament, clean data models and admin panels teams actually enjoy using."
-     },
-     {
-      "n": "02",
-      "ti": "Front-end interfaces",
-      "de": "Responsive, fast interfaces in Vue.js, modern JavaScript and SCSS — from marketing sites to product UIs."
-     },
-     {
-      "n": "03",
-      "ti": "Automation & bots",
-      "de": "WhatsApp and workflow bots in Python and Node.js that remove repetitive work and answer customers 24/7."
-     },
-     {
-      "n": "04",
-      "ti": "Cloud & DevOps",
-      "de": "Deployment and infrastructure on AWS and Oracle Cloud, containerised with Docker and shipped through Git."
-     }
+ "progetti": [
+  {
+   "slug": "whatsapp-reservation-bot",
+   "url": "https://ristorantesolymar.it/prenota/",
+   "nome": [
+    "Ristorante Sol y Mar, Riccione",
+    "Ristorante Sol y Mar, Riccione"
+   ],
+   "titolo": [
+    "Un tavolo, con un messaggio.",
+    "A table, with one message."
+   ],
+   "testo": [
+    "Il cliente scrive su WhatsApp. L’assistente raccoglie la richiesta, il ristorante conferma.",
+    "The guest writes on WhatsApp. The assistant takes the request, the restaurant confirms."
+   ],
+   "lead": [
+    "Sol y Mar è un ristorante di pesce sul mare. L’assistente raccoglie le richieste in chat, ordinate e complete, e toglie parecchio lavoro al telefono.",
+    "Sol y Mar is a seafront fish restaurant. Its assistant takes booking requests in the chat, tidy and complete, and takes a real load off the phone."
+   ],
+   "punti": [
+    [
+     "Si prenota toccando dei pulsanti, senza scaricare niente",
+     "Guests book by tapping buttons, with nothing to download"
+    ],
+    [
+     "Per i tavoli più impegnativi chiede una garanzia con carta",
+     "For larger bookings it asks for a card guarantee"
+    ],
+    [
+     "Gestisce anche feste, eventi e serate a prezzo fisso",
+     "It also handles parties, events and fixed-price nights"
+    ],
+    [
+     "L’ultima parola resta sempre al ristorante",
+     "The restaurant always has the final say"
     ]
-   },
-   "skills": {
-    "label": "STACK",
-    "title": "Tools I work with"
-   },
-   "exp": {
-    "label": "PATH",
-    "title": "Experience",
-    "items": [
-     {
-      "k": "2024 — now",
-      "ti": "Freelance Full-Stack Developer",
-      "or": "Independent · remote",
-      "de": "Custom websites, CMSs, integrations and automations for local businesses and international brands, from requirements to deployment — most recently the Alusonic website and the WhatsApp booking bot for Sol y Mar."
-     },
-     {
-      "k": "2023 — 2024",
-      "ti": "Web Developer",
-      "or": "in3pida",
-      "de": "Internship building custom WordPress sites with strongly graphic designs, alongside copywriters and web designers — including Hotel Pandizenzero and Hotel Adlon."
-     },
-     {
-      "k": "2022",
-      "ti": "Full Stack Web Developer Master",
-      "or": "Boolean Careers",
-      "de": "A 700-hour intensive programme: web apps inspired by Netflix and WhatsApp Web, front-end sites and a team project built from an incomplete brief."
-     },
-     {
-      "k": "2017 — 2023",
-      "ti": "Chef",
-      "or": "Restaurants & hotels · Riccione",
-      "de": "Six years in professional kitchens, from commis to chef de partie in a fine-dining restaurant: timing, organisation and suppliers. It’s where my feel for the hospitality industry comes from."
-     }
+   ],
+   "ruolo": [
+    "L’ho fatto tutto io, dal primo incontro al giorno in cui è andato online.",
+    "I did all of it, from the first meeting to the day it went live."
+   ],
+   "tech": [
+    "Python",
+    "WhatsApp Business API",
+    "Stripe",
+    "Docker",
+    "Oracle Cloud"
+   ],
+   "foto": [
+    [
+     "solymar-prenota-desktop",
+     "La pagina di prenotazione",
+     "The booking page"
     ]
-   },
-   "cta": {
-    "label": "GET IN TOUCH",
-    "title": "Have a project in mind?",
-    "sub": "Tell me what you’re building. I’ll get back to you within a day.",
-    "btn": "lucaruboni@gmail.com",
-    "li": "Connect on LinkedIn"
-   },
-   "footer": "Full-stack developer"
+   ]
   },
-  "it": {
-   "nav": {
-    "work": "Progetti",
-    "about": "Chi sono",
-    "services": "Servizi",
-    "experience": "Percorso",
-    "contact": "Contatti"
-   },
-   "hero": {
-    "kicker": "SVILUPPATORE FULL-STACK — ITALIA",
-    "l1": "LUCA",
-    "l2": "RUBONI",
-    "tag": "Costruisco prodotti web veloci e affidabili end-to-end — dal back end in Laravel al front end in Vue, cloud e automazioni.",
-    "cta1": "Vedi i progetti",
-    "cta2": "Contattami"
-   },
-   "scroll": "Scorri",
-   "work": {
-    "label": "PROGETTI SELEZIONATI",
-    "title": "Progetti",
-    "sub": "Una selezione di prodotti, siti e automazioni che ho progettato e rilasciato.",
-    "visit": "Visita",
-    "caseStudy": "Il progetto",
-    "back": "← Indietro",
-    "featured": "IN EVIDENZA",
-    "all": "TUTTI I PROGETTI",
-    "badge": "In evidenza",
-    "what": "COSA HO FATTO",
-    "role": "IL MIO RUOLO",
-    "stack": "STACK",
-    "shots": "SCREENSHOT",
-    "flowTitle": "COME FUNZIONA",
-    "open": "Apri il progetto"
-   },
-   "about": {
-    "label": "CHI SONO",
-    "title": "Full-stack, dal front al back.",
-    "p1": "Sono Luca, uno sviluppatore full-stack a cui piace seguire il prodotto su tutto lo stack — architettura, API, interfacce e l’infrastruttura sottostante.",
-    "p2": "Lavoro soprattutto nell’ospitalità e nelle web app di prodotto: flussi di prenotazione, piattaforme di contenuti, dashboard e le automazioni che le tengono in piedi."
-   },
-   "services": {
-    "label": "COSA FACCIO",
-    "title": "Servizi",
-    "items": [
-     {
-      "n": "01",
-      "ti": "Web app full-stack",
-      "de": "Applicazioni end-to-end con Laravel & Filament, modelli dati puliti e pannelli admin che i team usano volentieri."
-     },
-     {
-      "n": "02",
-      "ti": "Interfacce front-end",
-      "de": "Interfacce veloci e responsive in Vue.js, JavaScript moderno e SCSS — dai siti vetrina alle UI di prodotto."
-     },
-     {
-      "n": "03",
-      "ti": "Automazioni & bot",
-      "de": "Bot WhatsApp e di workflow in Python e Node.js che eliminano il lavoro ripetitivo e rispondono ai clienti 24/7."
-     },
-     {
-      "n": "04",
-      "ti": "Cloud & DevOps",
-      "de": "Deploy e infrastruttura su AWS e Oracle Cloud, containerizzati con Docker e rilasciati tramite Git."
-     }
+  {
+   "slug": "alusonic",
+   "url": "https://alusonic.com",
+   "nome": [
+    "Alusonic, strumenti musicali",
+    "Alusonic, musical instruments"
+   ],
+   "titolo": [
+    "Alluminio che suona.",
+    "Aluminium that sings."
+   ],
+   "testo": [
+    "Bassi e chitarre fatti a mano in Italia, scelti da Chris Wolstenholme dei Muse. Questo è il loro sito ufficiale.",
+    "Basses and guitars handmade in Italy, played by Muse’s Chris Wolstenholme. This is their official site."
+   ],
+   "lead": [
+    "Un marchio italiano conosciuto in tutto il mondo aveva bisogno di un sito alla sua altezza: scuro, essenziale, con gli strumenti al centro.",
+    "An Italian brand known around the world needed a site to match: dark, essential, with the instruments centre stage."
+   ],
+   "punti": [
+    [
+     "Ogni strumento ha la sua pagina, con foto e caratteristiche",
+     "Every instrument has its own page, with photos and specs"
+    ],
+    [
+     "Artisti, video, negozi e riparazioni a portata di clic",
+     "Artists, videos, showrooms and repairs one click away"
+    ],
+    [
+     "Scritto in inglese, per chi compra da ogni parte del mondo",
+     "Written in English, for buyers anywhere in the world"
     ]
-   },
-   "skills": {
-    "label": "STACK",
-    "title": "Strumenti che uso"
-   },
-   "exp": {
-    "label": "PERCORSO",
-    "title": "Esperienza",
-    "items": [
-     {
-      "k": "2024 — oggi",
-      "ti": "Sviluppatore Full-Stack Freelance",
-      "or": "Indipendente · da remoto",
-      "de": "Siti su misura, CMS, integrazioni e automazioni per attività locali e brand internazionali, dall’analisi al deploy — tra gli ultimi, il sito di Alusonic e il bot WhatsApp per le prenotazioni di Sol y Mar."
-     },
-     {
-      "k": "2023 — 2024",
-      "ti": "Web Developer",
-      "or": "in3pida",
-      "de": "Tirocinio su siti WordPress personalizzati con design fortemente grafici, in team con copywriter e web designer — tra questi Hotel Pandizenzero e Hotel Adlon."
-     },
-     {
-      "k": "2022",
-      "ti": "Master Full Stack Web Developer",
-      "or": "Boolean Careers",
-      "de": "Percorso intensivo di 700 ore: web app ispirate a Netflix e WhatsApp Web, siti front-end e un progetto di team su brief incompleti."
-     },
-     {
-      "k": "2017 — 2023",
-      "ti": "Cuoco",
-      "or": "Ristoranti e hotel · Riccione",
-      "de": "Sei anni in cucina, da commis a capopartita in un ristorante di alta cucina: tempi, organizzazione e fornitori. È da qui che nasce la mia sensibilità per il settore HORECA."
-     }
+   ],
+   "ruolo": [
+    "L’ho fatto tutto io, dal primo incontro al giorno in cui è andato online.",
+    "I did all of it, from the first meeting to the day it went live."
+   ],
+   "tech": [
+    "WordPress",
+    "PHP",
+    "JavaScript"
+   ],
+   "foto": [
+    [
+     "alusonic-modelli-desktop",
+     "Il catalogo dei modelli",
+     "The models catalogue"
+    ],
+    [
+     "alusonic-modello-django-supreme-carbon-desktop",
+     "La pagina di uno strumento",
+     "An instrument page"
+    ],
+    [
+     "alusonic-artisti-desktop",
+     "Gli artisti",
+     "The artists"
     ]
-   },
-   "cta": {
-    "label": "CONTATTI",
-    "title": "Hai un progetto in mente?",
-    "sub": "Raccontami cosa stai costruendo. Ti rispondo entro un giorno.",
-    "btn": "lucaruboni@gmail.com",
-    "li": "Connetti su LinkedIn"
-   },
-   "footer": "Sviluppatore full-stack"
+   ]
+  },
+  {
+   "slug": "torre-san-bartolo",
+   "url": "https://torresanbartolo.com",
+   "nome": [
+    "Torre San Bartolo, Marche",
+    "Torre San Bartolo, Marche"
+   ],
+   "titolo": [
+    "Dormire in una torre.",
+    "Sleep in a tower."
+   ],
+   "testo": [
+    "Un bed and breakfast dentro una torre antica. Poche parole, foto grandi, e viene voglia di partire.",
+    "A bed and breakfast inside an ancient tower. Few words, big photos, and you want to pack a bag."
+   ],
+   "lead": [
+    "La torre fa già tutto da sola. Il sito le lascia spazio: immagini a tutta pagina e testi brevi. Tra i suoi ospiti c’è stato Lucio Dalla, amico di famiglia dei proprietari.",
+    "The tower does the talking. The site gives it room: full-page images and short copy. Singer Lucio Dalla, a family friend of the owners, was among its guests."
+   ],
+   "punti": [
+    [
+     "Disegnato da zero attorno al luogo",
+     "Designed from scratch around the place"
+    ],
+    [
+     "Foto grandi, testi essenziali",
+     "Big photos, essential copy"
+    ]
+   ],
+   "ruolo": [
+    "L’ho fatto tutto io, dal primo incontro al giorno in cui è andato online.",
+    "I did all of it, from the first meeting to the day it went live."
+   ],
+   "tech": [
+    "WordPress",
+    "PHP",
+    "Docker"
+   ],
+   "foto": []
+  },
+  {
+   "slug": "sommelier-click",
+   "url": "https://sommelier.click",
+   "nome": [
+    "Sommelier.click",
+    "Sommelier.click"
+   ],
+   "titolo": [
+    "La cantina in tasca.",
+    "The cellar in your pocket."
+   ],
+   "testo": [
+    "Il ristoratore controlla vini, scorte e menu dal telefono. E chi serve ai tavoli sa sempre cosa consigliare.",
+    "Restaurant owners manage wines, stock and menus from their phone. And waiters always know what to recommend."
+   ],
+   "lead": [
+    "È un prodotto mio, nato da un problema che ho visto da vicino nei ristoranti: sapere cosa c’è in cantina e saperlo raccontare.",
+    "This one is my own product: it helps restaurants know what is in the cellar, and how to tell its story."
+   ],
+   "punti": [
+    [
+     "Avvisa quando un vino sta finendo",
+     "It warns you when a wine is running out"
+    ],
+    [
+     "Una scheda con foto e storia per ogni bottiglia",
+     "A card with photo and story for every bottle"
+    ],
+    [
+     "Il menu digitale si apre inquadrando un codice",
+     "The digital menu opens by scanning a code"
+    ],
+    [
+     "Vendite e spese in un colpo d’occhio",
+     "Sales and costs at a glance"
+    ]
+   ],
+   "ruolo": [
+    "L’ho ideato e costruito io.",
+    "Designed and built by me."
+   ],
+   "tech": [
+    "Python",
+    "FastAPI",
+    "Vue.js",
+    "Docker"
+   ],
+   "foto": []
+  },
+  {
+   "slug": "borgo-germoglio",
+   "url": "",
+   "nome": [
+    "Borgo Germoglio",
+    "Borgo Germoglio"
+   ],
+   "titolo": [
+    "Un borgo intero, in un sito.",
+    "A whole village, in one site."
+   ],
+   "testo": [
+    "Un borgo con agriturismo che gestisce il suo sito da un pannello fatto apposta.",
+    "A village and farm stay that runs its site from a panel made for it."
+   ],
+   "lead": [
+    "Da una parte il sito per gli ospiti, dall’altra un pannello riservato per aggiornarlo. Dopo due anni ho proposto io di spostarlo, per azzerare i costi di hosting.",
+    "On one side the site for guests, on the other a private panel to update it. Two years on I suggested moving it, bringing hosting costs down to zero."
+   ],
+   "punti": [
+    [
+     "Un pannello semplice per aggiornare i contenuti",
+     "A simple panel to update the content"
+    ],
+    [
+     "Un sito pubblico veloce, separato dal pannello",
+     "A fast public site, separate from the panel"
+    ],
+    [
+     "Costi di hosting azzerati con lo spostamento",
+     "Hosting costs brought to zero with the move"
+    ]
+   ],
+   "ruolo": [
+    "L’ho fatto tutto io, dal primo incontro al giorno in cui è andato online.",
+    "I did all of it, from the first meeting to the day it went live."
+   ],
+   "tech": [
+    "Laravel",
+    "Vue.js",
+    "Docker",
+    "AWS",
+    "Oracle Cloud"
+   ],
+   "foto": []
+  },
+  {
+   "slug": "hotel-pandizenzero",
+   "url": "https://hotelpandizenzero.it",
+   "nome": [
+    "Hotel Pandizenzero",
+    "Hotel Pandizenzero"
+   ],
+   "titolo": [
+    "Goloso già dal nome.",
+    "Sweet from the name up."
+   ],
+   "testo": [
+    "Un hotel con un’identità tutta sua, e un sito con lo stesso carattere.",
+    "A hotel with a personality of its own, and a site to match."
+   ],
+   "lead": [
+    "Una grafica forte e giocosa, pensata insieme a chi scriveva i testi e a chi disegnava le pagine.",
+    "A bold, playful look, worked out together with the writers and designers."
+   ],
+   "punti": [
+    [
+     "Una grafica forte, costruita con designer e copywriter",
+     "A bold look, built with designers and copywriters"
+    ],
+    [
+     "Ogni pagina adattata a quel disegno",
+     "Every page shaped around that design"
+    ]
+   ],
+   "ruolo": [
+    "L’ho realizzato con il team di in3pida, durante il mio tirocinio.",
+    "I built it with the in3pida team, during my internship."
+   ],
+   "tech": [
+    "WordPress",
+    "JavaScript",
+    "SCSS"
+   ],
+   "foto": []
+  },
+  {
+   "slug": "hotel-adlon",
+   "url": "",
+   "nome": [
+    "Hotel Adlon",
+    "Hotel Adlon"
+   ],
+   "titolo": [
+    "L’accoglienza comincia prima.",
+    "The welcome starts early."
+   ],
+   "testo": [
+    "Il primo incontro con un hotel avviene online. Qui abbiamo curato quello.",
+    "You first meet a hotel online. We took care of that moment."
+   ],
+   "lead": [
+    "Il sito dell’hotel, costruito attorno a una grafica decisa.",
+    "The hotel’s website, built around a confident look."
+   ],
+   "punti": [
+    [
+     "Una grafica forte, costruita con designer e copywriter",
+     "A bold look, built with designers and copywriters"
+    ],
+    [
+     "Ogni pagina adattata a quel disegno",
+     "Every page shaped around that design"
+    ]
+   ],
+   "ruolo": [
+    "L’ho realizzato con il team di in3pida, durante il mio tirocinio.",
+    "I built it with the in3pida team, during my internship."
+   ],
+   "tech": [
+    "WordPress",
+    "PHP",
+    "JavaScript"
+   ],
+   "foto": []
   }
- }
+ ]
 }
