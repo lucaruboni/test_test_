@@ -38,4 +38,4 @@ Portfolio statico, senza build: `index.html` + moduli ES. In locale: `npx serve 
 | Spline di Catmull-Rom, damping | `main.js` | la camera non si ferma mai tra una chiave e l'altra |
 
 ## Crediti
-Modelli e texture di Poly Haven (CC0). three.js (MIT). Font Geist e JetBrains Mono (OFL).
+Modelli e texture di Poly Haven (CC0). three.js (MIT). I loghi in `tools/loghi` sono dei rispettivi clienti, presi dai loro siti. Font Geist e JetBrains Mono (OFL).
