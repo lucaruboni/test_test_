@@ -4,6 +4,7 @@ import { RGBELoader } from '../vendor/RGBELoader.js';
 import { RectAreaLightUniformsLib } from '../vendor/RectAreaLightUniformsLib.js';
 import { Post } from './post.js';
 import { esterno } from './esterno.js';
+import { mondi } from './mondi.js';
 const LM = 'assets/lm/', TX = 'assets/tex/', SETS = ['lamp', 'mon', 'dawn'];
 const lerp = (a, b, t) => a + (b - a) * t, sat = x => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { x = sat((x-a)/(b-a)); return x*x*(3-2*x); };
 
@@ -24,7 +25,7 @@ export async function crea(canvas, { low, onProgress }) {
   const eP = ['lamp', 'mon', 'dawn', 'box'].map(l => tick(new RGBELoader().setDataType(T.HalfFloatType).loadAsync(`${LM}env_${l}.hdr`)));
   const dP = Promise.all(['desk', 'wall'].flatMap(n => ['c', 'n', 'r'].map(k => tex(`${TX}${n}_${k}.webp`, { srgb: k === 'c', rep: 1, flip: false }))));
   const [glb, meta, envs, dt] = await Promise.all([gP, mP, Promise.all(eP), dP]); const lm = {}; for (const k in lmP) lm[k] = await lmP[k];
-  S.meta = meta; S.fuori = await esterno({ scene, tex, glb: await tP });
+  S.meta = meta; const tgl = await tP; S.fuori = await esterno({ scene, tex, glb: tgl });
 
   // ---- ambiente: 4 PMREM miscelati linearmente in un unico target (una sola lettura per pixel nei materiali)
   const pm = new T.PMREMGenerator(r), pmr = envs.map(e => { e.mapping = T.EquirectangularReflectionMapping; const t = pm.fromEquirectangular(e).texture; e.dispose(); return t; });
@@ -35,7 +36,7 @@ export async function crea(canvas, { low, onProgress }) {
   const mixS = new T.Scene(); const mq = new T.Mesh(new T.PlaneGeometry(2, 2), mixM); mq.frustumCulled = false; mixS.add(mq); const mixC = new T.Camera();
 
   // ---- materiali "baked": irradianza da 3 lightmap sommate, riflesso analitico dello schermo, ombre di contatto
-  const NB = 7, sh = S.sh = { wl: { value: new T.Vector3(1, 1, 1) }, wm: { value: new T.Vector3(1, 1, 1) }, wd: { value: new T.Vector3() }, scr: { value: new T.Color() }, rect: { value: new T.Vector4() }, blob: { value: Array.from({ length: NB }, () => new T.Vector4(0, 9, .1, 0)) } };
+  const NB = 1, sh = S.sh = { wl: { value: new T.Vector3(1, 1, 1) }, wm: { value: new T.Vector3(1, 1, 1) }, wd: { value: new T.Vector3() }, scr: { value: new T.Color() }, rect: { value: new T.Vector4() }, blob: { value: Array.from({ length: NB }, () => new T.Vector4(0, 9, .1, 0)) } };
   function bake(m, n, occK = 1) {
     m = m.clone(); m.onBeforeCompile = s => {
       Object.assign(s.uniforms, sh); SETS.forEach((l, i) => { s.uniforms['lm'+i] = { value: lm[n+l] }; }); s.uniforms.ls = { value: new T.Vector3(...SETS.map(l => meta.lm[`${n}_${l}`] * Math.PI)) };
@@ -78,8 +79,6 @@ export async function crea(canvas, { low, onProgress }) {
   const dir = new T.DirectionalLight(new T.Color(1, .66, .42), 0); dir.position.set(1.0, .42, -.95).multiplyScalar(1.4); dir.target.position.set(0, .1, .1);
   for (const [l, a] of [[spot, .0006], [dir, .0008]]) { l.castShadow = true; l.shadow.mapSize.set(low ? 1024 : 2048, low ? 1024 : 2048); l.shadow.bias = -a; l.shadow.normalBias = .0012; l.shadow.radius = 5; scene.add(l, l.target); }
   Object.assign(spot.shadow.camera, { near: .3, far: 3 }); Object.assign(dir.shadow.camera, { left: -.75, right: .75, top: .55, bottom: -.55, near: .5, far: 4 });
-  // tre punti luce da still-life per le lastre: chiave radente, controluce, riempimento (= softbox nell'ambiente)
-  const chiave = new T.SpotLight(new T.Color(1, .90, .78), 0, 0, .55, .8, 2), contro = new T.SpotLight(new T.Color(1, .72, .5), 0, 0, .6, .8, 2); chiave.position.set(-.62, .78, .66); contro.position.set(.75, .72, -.02); for (const l of [chiave, contro]) { l.target.position.set(0, .30, .28); scene.add(l, l.target); }
   const rl = new T.RectAreaLight(0xffffff, 1.6, sc.w, sc.h); rl.position.set(0, sc.z, -sc.y + .0088); rl.lookAt(0, sc.z, 5); scene.add(rl);
 
   // ---- tasti: istanze per larghezza, legende in atlante, occlusione nelle fessure
@@ -117,7 +116,8 @@ export async function crea(canvas, { low, onProgress }) {
     'borgo-germoglio': { w: W, h: H, t: .022, r: .012, b: .004, map: 'borgo', m: { roughness: 1, clearcoat: .18, clearcoatRoughness: .35 }, ns: 1.2 },
     'hotel-pandizenzero': { w: W, h: H, t: .024, r: .026, b: .009, map: 'zenzero', m: { roughness: 1, sheen: .35, sheenRoughness: .6, sheenColor: new T.Color(.9, .45, .2) }, ns: 1.4 },
     'hotel-adlon': { w: W, h: H, t: .008, r: .011, b: .0014, map: 'adlon', m: { roughness: 1, metalness: 1, anisotropy: .7 } } };
-  S.lastre = {}; S.carica = async () => { for (const [k, d] of Object.entries(defs)) {
+  const geoT = {}; tgl.scene.traverse(o => { if (o.isMesh) geoT[o.name.slice(2)] = o.geometry; });
+  S.lastre = {}; S.mondi = await mondi({ tex, env: pmr[3], geo: geoT, lastra, rs, low, lastre: S.lastre }); S.carica = async () => { for (const [k, d] of Object.entries(defs)) {
     const m = new T.MeshPhysicalMaterial(d.m), u = { value: new T.Vector3(1, 1, 1) };
     if (d.map) { const [c, n, ro] = await Promise.all(['c', 'n', 'r'].map(q => tex(`${TX}${d.map}_${q}.webp`, { srgb: q === 'c' }))); m.map = c; m.normalMap = n; m.normalScale.setScalar(d.ns || 1); m.roughnessMap = ro; if (d.m.metalness) m.metalnessMap = ro; }
     m.onBeforeCompile = s => { s.uniforms.uK = u; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uK;').replace('#include <normal_fragment_maps>', d.map ? '#include <normal_fragment_maps>\nnormal = normalize(mix(nonPerturbedNormal, normal, uK.y));' : '#include <normal_fragment_maps>').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\ndiffuseColor.rgb = mix(vec3(.46,.44,.42), diffuseColor.rgb, uK.x); roughnessFactor = mix(.92, roughnessFactor, uK.y); metalnessFactor *= uK.z;').replace('#include <opaque_fragment>', 'outgoingLight = min(outgoingLight, vec3(1.8));\n#include <opaque_fragment>'); };
@@ -125,16 +125,19 @@ export async function crea(canvas, { low, onProgress }) {
     const o = new T.Group(), b = new T.Mesh(lastra(d.w, d.h, d.t, d.r, d.b), m); b.castShadow = b.receiveShadow = true; o.add(b);
     if (d.shot) { const s = await tex(`assets/shots/${d.shot}.webp`, { srgb: true }); const [iw, ih, ir] = d.in, sg = new T.ShapeGeometry(rs(iw, ih, ir), 8), p = sg.attributes.position, uvs = sg.attributes.uv; for (let i = 0; i < p.count; i++) uvs.setXY(i, p.getX(i)/iw+.5, p.getY(i)/ih+.5);
       const f = new T.Mesh(sg, new T.MeshPhysicalMaterial({ color: 0x050505, roughness: .12, emissive: 0xffffff, emissiveMap: s, emissiveIntensity: 0, clearcoat: 1, clearcoatRoughness: .02 })); f.position.z = d.t/2+.0004; o.add(f); o.userData.shot = f.material; }
-    o.visible = false; o.userData.k = u.value; o.userData.d = d; scene.add(o); S.lastre[k] = o; r.compile && r.compile(scene, cam); if (S.wake) S.wake(); } };
+    o.visible = false; o.userData.k = u.value; o.userData.d = d; S.mondi.scene.add(o); S.lastre[k] = o; if (S.wake) S.wake(); }
+    // shader e texture dei mondi pronti prima che servano: nessuno scatto la prima volta che si arriva a un progetto
+    await r.compileAsync(S.mondi.scene, S.mondi.cam).catch(() => {}); const viste = new Set(); S.mondi.scene.traverse(o => { const m = o.material; if (m) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) if (m[k]) viste.add(m[k]); });
+    for (const t of viste) { await new Promise(f => setTimeout(f, 30)); r.initTexture(t); } S.pronto = true; };
   function rs(w, h, q) { const s = new T.Shape(), x = w/2, y = h/2; s.moveTo(-x+q, -y); s.lineTo(x-q, -y); s.absarc(x-q, -y+q, q, -Math.PI/2, 0); s.lineTo(x, y-q); s.absarc(x-q, y-q, q, 0, Math.PI/2); s.lineTo(-x+q, y); s.absarc(-x+q, y-q, q, Math.PI/2, Math.PI); s.lineTo(-x, -y+q); s.absarc(-x+q, -y+q, q, Math.PI, Math.PI*1.5); return s; }
 
   // ---- mixer luci. L = {lamp, mon:Color, dawn, box, exp}
   S.post = new Post(r, low); let last = '';
   S.luce = L => {
-    const key = [L.lamp, L.mon.r, L.mon.g, L.mon.b, L.dawn, L.box, L.st].map(x => x.toFixed(3)).join(); if (key === last) return; last = key; const c = L.mon;
+    const key = [L.lamp, L.mon.r, L.mon.g, L.mon.b, L.dawn, L.box].map(x => x.toFixed(3)).join(); if (key === last) return; last = key; const c = L.mon;
     sh.wl.value.setScalar(L.lamp); sh.wm.value.set(c.r, c.g, c.b).multiplyScalar(2.6); sh.wd.value.setScalar(L.dawn); sh.scr.value.copy(c).multiplyScalar(1.6);
     wv[0].setScalar(L.lamp); wv[1].set(c.r, c.g, c.b).multiplyScalar(1.7); wv[2].setScalar(L.dawn); wv[3].set(1, 1, 1).lerp(new T.Vector3(c.r, c.g, c.b).multiplyScalar(1.2), .30).multiplyScalar(L.box);
-    spot.intensity = 2.2*L.lamp; S.fuori.cu.alba.value = L.dawn; chiave.intensity = 5.2*L.st; contro.intensity = 5.6*L.st; dir.intensity = 5*L.dawn; rl.color.copy(c).multiplyScalar(1.5); S.bulb.emissiveIntensity = 9*L.lamp; S.post.u.scr.value.copy(c).multiplyScalar(.55);
+    spot.intensity = 2.2*L.lamp; S.fuori.cu.alba.value = L.dawn; dir.intensity = 5*L.dawn; rl.color.copy(c).multiplyScalar(1.5); S.bulb.emissiveIntensity = 9*L.lamp; S.post.u.scr.value.copy(c).multiplyScalar(.55);
     hole.material.uniforms.k.value.setRGB(.05*L.lamp+1.2*L.dawn, .035*L.lamp+.9*L.dawn, .025*L.lamp+.8*L.dawn);
     r.autoClear = false; r.setRenderTarget(envRT); r.render(mixS, mixC); r.setRenderTarget(null);
   };

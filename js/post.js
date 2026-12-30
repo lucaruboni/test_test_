@@ -52,9 +52,11 @@ export class Post {
     this.u.max.value = h/2*.026; for (const m of this.mips) { a = Math.max(a >> 1, 2); b = Math.max(b >> 1, 2); m.setSize(a, b); }
   }
   go(m, target) { this.q.material = m; this.r.setRenderTarget(target); this.r.render(this.s, this.cam); }
-  render(scene, cam) {
-    const r = this.r, u = this.u; u.near.value = cam.near; u.far.value = cam.far;
-    r.autoClear = true; r.setRenderTarget(this.main); r.render(scene, cam); r.autoClear = false;
+  // riprese = [{scene, cam, da, a, alpha, prima()}]: da/a sono frazioni verticali del quadro (0 = alto). Due mondi condividono fotogramma, profondità e lente
+  render(riprese, foto) {
+    const r = this.r, u = this.u, m = this.main, W = m.width, H = m.height;
+    for (const q of riprese) { q.prima(); u.near.value = q.cam.near; u.far.value = q.cam.far; const y0 = Math.round((1-q.a)*H), y1 = Math.round((1-q.da)*H); m.scissor.set(0, y0, W, Math.max(1, y1-y0)); m.scissorTest = riprese.length > 1; r.setClearColor(0x000000, q.alpha); r.autoClear = true; r.setRenderTarget(m); r.render(q.scene, q.cam); }
+    foto(); r.autoClear = false;
     this.go(this.pHalf, this.half); this.go(this.pDof, this.dof);
     let src = this.dof; const d = this.pDown.uniforms;
     this.mips.forEach((m, i) => { d.c.value = src.texture; d.px.value.set(1/src.width, 1/src.height); d.first.value = i ? 0 : 1; this.go(this.pDown, m); src = m; });

@@ -2,20 +2,21 @@
 // La suite (scena.js) sta all'origine, nell'angolo della torre: +X e -Z sono le due facciate, la strada è 118 m più sotto.
 import * as T from '../vendor/three.module.min.js';
 const TOP = 48, GIU = -118, X1 = 2.25, X0 = -21.75, Z0 = -1.5, Z1 = 22.5;
-const COMUNE = `uniform float alba, tempo; uniform vec3 occhio;
+const COMUNE = `uniform float alba, tempo; uniform vec3 occhio, sol;
   float h1(vec2 p){ p = fract(p*vec2(.1031,.1130)+.071); p += dot(p, p.yx+33.33); return fract((p.x+p.y)*p.y*7.31); }
-  vec3 cielo(vec3 d){ float y = d.y; vec3 n = mix(vec3(.030,.036,.036), vec3(.098,.106,.099), smoothstep(-.1,.7,y)); n = mix(n, vec3(.050,.036,.024), smoothstep(.02,-.5,y));
-    float s = max(dot(d, normalize(vec3(1.,.30,-.95))), 0.); vec3 g = mix(vec3(1.05,.70,.52), vec3(.42,.56,.80), smoothstep(-.02,.55,y)); g = mix(g, vec3(.62,.50,.48), smoothstep(.0,-.4,y)); g += vec3(1.5,.75,.30)*pow(s,6.)*.6 + vec3(8.,4.6,2.2)*smoothstep(.9992,.9997,s);
+  vec3 cielo(vec3 d, float disco){ float y = d.y; vec3 n = mix(vec3(.030,.036,.036), vec3(.098,.106,.099), smoothstep(-.1,.7,y)); n = mix(n, vec3(.050,.036,.024), smoothstep(.02,-.5,y));
+    float s = max(dot(d, sol), 0.); vec3 g = mix(vec3(1.05,.52,.27), vec3(.26,.42,.74), smoothstep(-.02,.50,y)); g = mix(g, vec3(.62,.50,.48), smoothstep(.0,-.4,y)); g += vec3(1.5,.70,.25)*(pow(s,5.)*.7+pow(s,60.)*.35) + disco*vec3(8.,4.6,2.2)*smoothstep(.9992,.9997,s);
     return mix(n, g, alba); }
+  vec3 cielo(vec3 d){ return cielo(d, 1.); }
   vec3 nebbia(vec3 c, vec3 P){ vec3 d = P-occhio; float r = length(d); d /= r; float alto = smoothstep(4., 46., P.y); float a = 1.-exp(-r*mix(.0034,.0022,alba)); a = max(a, alto*sqrt(alto)*smoothstep(12.,70.,r)*mix(.985,.6,alba)); a = max(a, smoothstep(-62.,-120.,P.y)*.85*(1.-alba*.4));
-    vec3 f = cielo(vec3(d.x, d.y*.55+alto*.35, d.z)); return mix(c, f, clamp(a, 0., 1.)); }`;
+    vec3 f = cielo(vec3(d.x, d.y*.55+alto*.35, d.z), 0.); return mix(c, f, clamp(a, 0., 1.)); }`;
 export async function esterno({ scene, tex, glb, sh }) {
   const luci = await tex('assets/tex/luci.webp', { srgb: true, flip: true }); luci.wrapS = luci.wrapT = T.ClampToEdgeWrapping;
-  const cu = { alba: { value: 0 }, tempo: { value: 0 }, occhio: { value: new T.Vector3() } }, u = { ...cu, luci: { value: luci }, parola: { value: 0 }, griglia: { value: null }, vita: { value: 1 } };
+  const cu = { alba: { value: 0 }, tempo: { value: 0 }, occhio: { value: new T.Vector3() }, sol: { value: new T.Vector3(-.80, .085, .47).normalize() } }, u = { ...cu, luci: { value: luci }, parola: { value: 0 }, griglia: { value: null }, vita: { value: 1 } };
   // "PRESENTA" acceso con le finestre: 32 colonne che girano attorno allo spigolo, 5 piani
-  const F = { P: '75744', A: '75755', R: '75765', E: '74647', S: '74717', N: '75555', T: '72222' };
-  const scritta = w => { const d = new Uint8Array(32*5*4); [...w].forEach((c, i) => { for (let r = 0; r < 5; r++) for (let b = 0; b < 3; b++) if (+F[c][r] >> (2-b) & 1) { const j = ((4-r)*32 + i*4+b + (i > 3 ? 1 : 0))*4; d[j] = 255; } }); const t = new T.DataTexture(d, 32, 5); t.needsUpdate = true; return t; };
-  const PAR = { it: scritta('PRESENTA'), en: scritta('PRESENTS') }; u.griglia.value = PAR.it;
+  const F = { P: '75744', A: '75755', R: '75765', E: '74647', S: '74717', N: '75555', T: '72222', O: '75557', L: '44447', I: '72227' };
+  const scritta = w => { const d = new Uint8Array(32*5*4); [...w].forEach((c, i) => { for (let r = 0; r < 5; r++) for (let b = 0; b < 3; b++) if (F[c] && +F[c][r] >> (2-b) & 1) { const j = ((4-r)*32 + i*4+b + (i > 3 ? 1 : 0))*4; d[j] = 255; } }); const t = new T.DataTexture(d, 32, 5); t.needsUpdate = true; return t; };
+  const PAR = { it: scritta('PRESENTA'), en: scritta('PRESENTS'), online: scritta(' ONLINE ') }; u.griglia.value = PAR.it;
   const facciata = new T.ShaderMaterial({ uniforms: u, vertexShader: `varying vec3 P, N; varying float id; void main(){ mat4 m = modelMatrix;
       #ifdef USE_INSTANCING
       m = m*instanceMatrix; id = float(gl_InstanceID)+1.;

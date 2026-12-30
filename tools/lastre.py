@@ -69,7 +69,7 @@ h = -blur(t,1.2)*5; yy, xx = np.mgrid[0:H,0:W].astype(np.float32); sc = np.zeros
 for x, y, a in ((66,66,.6),(W-66,66,1.9),(66,H-66,2.6),(W-66,H-66,.2)):
     q = np.hypot(xx-x, yy-y); sc += np.clip(16-q, 0, 1); h += np.where(q<16, np.sqrt(np.clip(1-(q/16)**2,0,1))*7, 0); sl = np.abs((xx-x)*math.sin(a)-(yy-y)*math.cos(a)); slot += np.clip(2.6-sl,0,1)*(q<13)
 t = t*(1-np.clip(blur(sc,2)*2,0,1)); h -= blur(slot,.8)*5; dk = np.clip(t+slot,0,1)[...,None]
-save('adlon', (np.array([.86,.62,.29])+b[...,None]*.014)*(1-dk)+(np.array([.03,.026,.024])*(1-ad[...,None])+np.array([.10,.60,.56])*ad[...,None])*dk, mix(nrm(h+b*.05, 1.0)), (.27+b*.03)*(1-dk[...,0])+.22*dk[...,0], 1-dk[...,0])
+save('adlon', (np.array([.90,.70,.40])+b[...,None]*.004)*(1-dk)+(np.array([.03,.026,.024])*(1-ad[...,None])+np.array([.10,.60,.56])*ad[...,None])*dk, mix(nrm(h+b*.012, 1.0)), (.25+b*.008)*(1-dk[...,0])+.22*dk[...,0], 1-dk[...,0])
 # Sommelier: etichetta di carta su vetro scuro
 im = Image.new('L', (W*2,H*2)); d = ImageDraw.Draw(im); d.rounded_rectangle((250,190,2*W-250,2*H-190), 10, fill=255); lab = np.asarray(im.resize((W,H), Image.LANCZOS)).astype(np.float32)/255
 im = Image.new('L', (W*2,H*2)); d = ImageDraw.Draw(im); d.rectangle((290,230,2*W-290,2*H-230), outline=255, width=5); fr = np.asarray(im.resize((W,H), Image.LANCZOS)).astype(np.float32)/255
