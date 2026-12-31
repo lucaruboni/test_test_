@@ -47,3 +47,8 @@ Portfolio statico, senza build: `index.html` + moduli ES. In locale: `npx serve 
 
 ## Crediti
 Modelli e texture di Poly Haven (CC0). three.js (MIT). I loghi in `tools/loghi` sono dei rispettivi clienti, presi dai loro siti. Font Geist e JetBrains Mono (OFL).
+
+## Vivaio
+
+`vivaio/` è la passeggiata in un vivaio di bonsai: sette alberi, uno per progetto. È una pagina statica (`index.html`, `app.js`, `dati.js`, `font/`, `img/`, `p/`), da servire con un qualsiasi server web.
+Le immagini in `p/` vengono da Blender (`tools/scatta.py`), poi `tools/monta.py` le sviluppa e scrive `dati.js`; `tools/pagina.py` genera `index.html`. Materiali e luci in parte di Poly Haven (CC0).
