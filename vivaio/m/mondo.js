@@ -6,7 +6,7 @@ const SPECIE={acero:['fgAcero',[.070,.155,.018],[.18,.29,.035],0,.5,.38],rosso:[
 export async function carica(base,passo,opz){
  const get=async(f,t)=>{for(let k=0;;k++)try{const r=await fetch(base+f);if(!r.ok)throw Error(f+' '+r.status);return await r[t]()}catch(e){if(k>2)throw e;await new Promise(r=>setTimeout(r,500*(k+1)))}};
  let fatti=0,peso=0;const conta=w=>{fatti+=w;passo(Math.min(1,fatti))};
- const[D,B,CF]=await Promise.all([get('mondo.json','json').then(x=>(conta(.03),x)),get('mondo.bin','arrayBuffer').then(x=>(conta(.30),x)),get('ciuffi.json','json').then(x=>(conta(.02),x))]);
+ const[D,B,CF]=await Promise.all([get('mondo.json','json').then(x=>(conta(.03),x)),get('geometria.json','json').then(x=>{const b=atob(x),u=new Uint8Array(b.length);for(let i=0;i<u.length;i++)u[i]=b.charCodeAt(i);conta(.30);return u.buffer}),get('ciuffi.json','json').then(x=>(conta(.02),x))]);
  const bytes=new Uint8Array(B),dec=(a,n,s)=>{const o=new Uint8Array(n*s);MD.decodeVertexBuffer(o,n,s,bytes.subarray(a[0],a[0]+a[1]));return o.buffer},decI=a=>{const o=new Uint32Array(a[2]);MD.decodeIndexBuffer(new Uint8Array(o.buffer),a[2],4,bytes.subarray(a[0],a[0]+a[1]));return o};
  const respira=()=>new Promise(r=>setTimeout(r));let tR=performance.now();const pausa=async()=>{if(performance.now()-tR>24){await respira();tR=performance.now()}};
  // ---------- texture: strati di un unico vettore
