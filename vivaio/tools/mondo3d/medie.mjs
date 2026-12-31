@@ -1,0 +1,1 @@
+import sharp from 'sharp';import fs from 'fs';const[,,T,O]=process.argv,o={};const J=JSON.parse(fs.readFileSync(O+'/grezzo.json'));for(const m of Object.values(J.mat))if(m.tex&&!o[m.tex]){const s=await sharp(`${T}/${m.tex}_c.jpg`).stats();o[m.tex]=s.channels.slice(0,3).map(c=>(c.mean/255)**2.2)}fs.writeFileSync(O+'/medie.json',JSON.stringify(o));console.log(o)

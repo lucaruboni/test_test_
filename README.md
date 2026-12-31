@@ -50,5 +50,10 @@ Modelli e texture di Poly Haven (CC0). three.js (MIT). I loghi in `tools/loghi` 
 
 ## Vivaio
 
-`vivaio/` è la passeggiata in un vivaio di bonsai: sette alberi, uno per progetto. È una pagina statica (`index.html`, `app.js`, `dati.js`, `font/`, `img/`, `p/`), da servire con un qualsiasi server web.
-Le immagini in `p/` vengono da Blender (`tools/scatta.py`), poi `tools/monta.py` le sviluppa e scrive `dati.js`; `tools/pagina.py` genera `index.html`. Materiali e luci in parte di Poly Haven (CC0).
+`vivaio/` è un vivaio di bonsai in 3D in tempo reale: sette alberi, uno per progetto. Si percorre scorrendo, si esplora liberamente (WASD o due pollici) e si gira attorno a ogni albero. È una pagina statica, da servire con un qualsiasi server web.
+
+- `app.js`: pagina, comandi, opzioni. `m/`: motore (`motore.js`), caricamento della scena (`mondo.js`), shader (`luce.js`, `lente.js`), cammino, gioco, suoni. `m/three.js` è three.js r170 e `m/decodifica.js` viene da meshoptimizer, entrambi con licenza MIT.
+- `mondo.bin`, `mondo.json`, `ciuffi.json`, `t/`: geometria, luce precalcolata e texture. `p/`: immagini di riserva per chi non ha WebGL2.
+- `tools/`: la scena in Blender; `tools/mondo3d/`: `esporta.py`, `prepara.mjs`, `tex.mjs`, `ciuffi.mjs` la trasformano nei file qui sopra (servono i pacchetti npm three, three-mesh-bvh, meshoptimizer, sharp). `tools/pagina.py` genera `index.html`.
+
+Materiali e luci in parte di Poly Haven (CC0).
